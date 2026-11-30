@@ -1064,4 +1064,307 @@ class LEn extends L {
   @override
   String get adminTransferOwnerMultipleOwners =>
       'Multiple owners found on this gateway. Inconsistent state, transfer is blocked.';
+
+  @override
+  String get commandHistory => 'Command history';
+
+  @override
+  String get commandEmpty => 'No commands yet.';
+
+  @override
+  String get commandLoadError => 'Could not load command history.';
+
+  @override
+  String get commandLoadMore => 'Load more';
+
+  @override
+  String get commandCapacity => 'Display limit reached.';
+
+  @override
+  String get commandPending => 'Accepted';
+
+  @override
+  String get commandPublished => 'Received by broker';
+
+  @override
+  String get commandAcknowledged => 'Acknowledged';
+
+  @override
+  String get commandSucceeded => 'Applied';
+
+  @override
+  String get commandFailed => 'Failed';
+
+  @override
+  String get commandTimeout => 'Timed out';
+
+  @override
+  String get commandCancelled => 'Cancelled';
+
+  @override
+  String get commandUnknown => 'Unknown';
+
+  @override
+  String get samplingTitle => 'Sampling configuration';
+
+  @override
+  String get samplingDesired => 'Desired';
+
+  @override
+  String get samplingConfirmed => 'Device confirmed';
+
+  @override
+  String get samplingUnconfirmed => 'Not yet confirmed';
+
+  @override
+  String get samplingUnavailable => 'No configuration';
+
+  @override
+  String get commandViewDetail => 'View details';
+
+  @override
+  String get commandDetail => 'Command details';
+
+  @override
+  String get commandExpires => 'Expires';
+
+  @override
+  String get commandClose => 'Close';
+
+  @override
+  String get samplingChangeButton => 'Change frequency';
+
+  @override
+  String get samplingChangeTitle => 'Change sampling frequency';
+
+  @override
+  String get samplingTargetSensor => 'Target sensor';
+
+  @override
+  String get samplingCurrentDesired => 'Current desired frequency';
+
+  @override
+  String get samplingInputLabel => 'Sampling frequency (Hz)';
+
+  @override
+  String get samplingInputHint => 'e.g. 1.5 (0 < Hz <= 100)';
+
+  @override
+  String get samplingInputInvalid =>
+      'Invalid frequency (must be 0 < Hz <= 100 with interval in [10,000, 2^53] us).';
+
+  @override
+  String get samplingEffectivePreview => 'Expected effective frequency';
+
+  @override
+  String get samplingEffectNotice =>
+      'This updates desired configuration only; the device applies it asynchronously upon receiving the command.';
+
+  @override
+  String get samplingConfirmSubmit => 'Confirm frequency change';
+
+  @override
+  String get samplingSubmitting => 'Submitting...';
+
+  @override
+  String get samplingAccepted => 'Sampling change command accepted.';
+
+  @override
+  String get samplingUnchanged =>
+      'Configuration already matches; no new command created.';
+
+  @override
+  String get samplingActiveCommandBlocked =>
+      'An active command is already in progress for this sensor. Wait for it to finish before submitting a new one.';
+
+  @override
+  String get samplingUncertainTitle => 'Submission outcome uncertain';
+
+  @override
+  String get samplingUncertainDescription =>
+      'Did not receive a definitive response from the server. Check state and commands before retrying the exact same request.';
+
+  @override
+  String get samplingRecheckState => 'Recheck state & commands';
+
+  @override
+  String get samplingRetryExact => 'Retry exact request';
+
+  @override
+  String get samplingDiscardUncertain => 'Discard pending intent';
+
+  @override
+  String get samplingVersionConflict =>
+      'Configuration version changed on server. Reloaded latest state; please review and confirm again.';
+
+  @override
+  String get samplingCommandInProgress =>
+      'Another command is already active on this sensor. Reloaded command list.';
+
+  @override
+  String get samplingIdempotencyConflict =>
+      'Idempotency key conflict. Cannot retry this request; please reload state.';
+
+  @override
+  String get samplingVersionOverflow =>
+      'Configuration version reached maximum limit; cannot write further.';
+
+  @override
+  String get samplingSubmitError => 'Failed to submit sampling configuration.';
+
+  @override
+  String get commandCancelButton => 'Cancel command';
+
+  @override
+  String get commandCancelConfirmTitle => 'Confirm command cancellation';
+
+  @override
+  String get commandCancelConfirmBody =>
+      'Cancel before dispatch; desired configuration is retained.';
+
+  @override
+  String get commandCancelConfirmAction => 'Confirm cancel';
+
+  @override
+  String get commandCancelling => 'Cancelling...';
+
+  @override
+  String get commandCancelSuccess => 'Command cancelled successfully.';
+
+  @override
+  String get commandNotCancellable =>
+      'Command cannot be cancelled (already reserved for dispatch, terminal, or unknown history).';
+
+  @override
+  String get commandCancelError =>
+      'Could not cancel command. Reload command details before retrying.';
+
+  @override
+  String get commandAttempts => 'Dispatch attempts';
+
+  @override
+  String get commandUnknownHistory => 'Unknown history';
+
+  @override
+  String get commandOrigin => 'Command origin';
+
+  @override
+  String get commandOriginClient => 'Client';
+
+  @override
+  String get commandOriginReconciliation => 'Reconciliation';
+
+  @override
+  String get commandRootId => 'Root command';
+
+  @override
+  String get commandParentId => 'Parent command';
+
+  @override
+  String get commandStopReason => 'Retry stop reason';
+
+  @override
+  String get commandCancelledAt => 'Cancelled at';
+
+  @override
+  String get commandAcknowledgedAt => 'Acknowledged at';
+
+  @override
+  String get commandCurrentReconciliation => 'Current sensor reconciliation';
+
+  @override
+  String get twinLive => 'Live';
+
+  @override
+  String get realtimeConnecting => 'Connecting';
+
+  @override
+  String get realtimeSubscribing => 'Subscribing';
+
+  @override
+  String get realtimeSyncing => 'Syncing';
+
+  @override
+  String get realtimeLive => 'Live';
+
+  @override
+  String get realtimeWaitingForSamples => 'Waiting for samples';
+
+  @override
+  String get realtimeInterrupted => 'Connection interrupted';
+
+  @override
+  String get realtimeUnavailable => 'Unavailable';
+
+  @override
+  String get realtimeUnauthorized => 'Unauthorized';
+
+  @override
+  String get realtimeReconnect => 'Reconnect';
+
+  @override
+  String get realtimeLatestValue => 'Latest value';
+
+  @override
+  String get realtimeObservedAt => 'Measured at';
+
+  @override
+  String get realtimeUnit => 'Unit';
+
+  @override
+  String get realtimeGapNotice =>
+      'There may be data gaps in the 30s sliding window. Open the History tab for full data.';
+
+  @override
+  String get realtimeStaleNotice =>
+      'Showing stale data from before the connection was interrupted.';
+
+  @override
+  String get realtimeOpenHistory => 'Open History tab';
+
+  @override
+  String get videoLibraryTitle => 'Saved Videos';
+
+  @override
+  String get videoBackToGateway => 'Back to Gateway';
+
+  @override
+  String get videoEmpty => 'No ready video clips yet.';
+
+  @override
+  String get videoLoadError => 'Could not load saved video list.';
+
+  @override
+  String get videoUnavailable =>
+      'Saved video playback is currently unavailable.';
+
+  @override
+  String get videoLoadMore => 'Load more clips';
+
+  @override
+  String get videoSelectPrompt => 'Select a clip from the list to play.';
+
+  @override
+  String get videoPlayButton => 'Play video';
+
+  @override
+  String get videoPauseButton => 'Pause';
+
+  @override
+  String get videoCapturedAt => 'Captured at';
+
+  @override
+  String get videoReadyAt => 'Ready at';
+
+  @override
+  String get videoSizeBytes => 'Size';
+
+  @override
+  String get videoGrantError => 'Failed to obtain playback grant.';
+
+  @override
+  String get videoPlaybackError => 'Unable to load or play video.';
+
+  @override
+  String get videoLoadingMetadata => 'Loading video metadata...';
 }

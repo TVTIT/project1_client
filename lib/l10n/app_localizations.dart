@@ -2022,6 +2022,582 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Multiple owners found on this gateway. Inconsistent state, transfer is blocked.'**
   String get adminTransferOwnerMultipleOwners;
+
+  /// No description provided for @commandHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Command history'**
+  String get commandHistory;
+
+  /// No description provided for @commandEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No commands yet.'**
+  String get commandEmpty;
+
+  /// No description provided for @commandLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load command history.'**
+  String get commandLoadError;
+
+  /// No description provided for @commandLoadMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Load more'**
+  String get commandLoadMore;
+
+  /// No description provided for @commandCapacity.
+  ///
+  /// In en, this message translates to:
+  /// **'Display limit reached.'**
+  String get commandCapacity;
+
+  /// No description provided for @commandPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted'**
+  String get commandPending;
+
+  /// No description provided for @commandPublished.
+  ///
+  /// In en, this message translates to:
+  /// **'Received by broker'**
+  String get commandPublished;
+
+  /// No description provided for @commandAcknowledged.
+  ///
+  /// In en, this message translates to:
+  /// **'Acknowledged'**
+  String get commandAcknowledged;
+
+  /// No description provided for @commandSucceeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Applied'**
+  String get commandSucceeded;
+
+  /// No description provided for @commandFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed'**
+  String get commandFailed;
+
+  /// No description provided for @commandTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'Timed out'**
+  String get commandTimeout;
+
+  /// No description provided for @commandCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get commandCancelled;
+
+  /// No description provided for @commandUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown'**
+  String get commandUnknown;
+
+  /// No description provided for @samplingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sampling configuration'**
+  String get samplingTitle;
+
+  /// No description provided for @samplingDesired.
+  ///
+  /// In en, this message translates to:
+  /// **'Desired'**
+  String get samplingDesired;
+
+  /// No description provided for @samplingConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Device confirmed'**
+  String get samplingConfirmed;
+
+  /// No description provided for @samplingUnconfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet confirmed'**
+  String get samplingUnconfirmed;
+
+  /// No description provided for @samplingUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No configuration'**
+  String get samplingUnavailable;
+
+  /// No description provided for @commandViewDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'View details'**
+  String get commandViewDetail;
+
+  /// No description provided for @commandDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Command details'**
+  String get commandDetail;
+
+  /// No description provided for @commandExpires.
+  ///
+  /// In en, this message translates to:
+  /// **'Expires'**
+  String get commandExpires;
+
+  /// No description provided for @commandClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get commandClose;
+
+  /// No description provided for @samplingChangeButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Change frequency'**
+  String get samplingChangeButton;
+
+  /// No description provided for @samplingChangeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Change sampling frequency'**
+  String get samplingChangeTitle;
+
+  /// No description provided for @samplingTargetSensor.
+  ///
+  /// In en, this message translates to:
+  /// **'Target sensor'**
+  String get samplingTargetSensor;
+
+  /// No description provided for @samplingCurrentDesired.
+  ///
+  /// In en, this message translates to:
+  /// **'Current desired frequency'**
+  String get samplingCurrentDesired;
+
+  /// No description provided for @samplingInputLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sampling frequency (Hz)'**
+  String get samplingInputLabel;
+
+  /// No description provided for @samplingInputHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. 1.5 (0 < Hz <= 100)'**
+  String get samplingInputHint;
+
+  /// No description provided for @samplingInputInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid frequency (must be 0 < Hz <= 100 with interval in [10,000, 2^53] us).'**
+  String get samplingInputInvalid;
+
+  /// No description provided for @samplingEffectivePreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected effective frequency'**
+  String get samplingEffectivePreview;
+
+  /// No description provided for @samplingEffectNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'This updates desired configuration only; the device applies it asynchronously upon receiving the command.'**
+  String get samplingEffectNotice;
+
+  /// No description provided for @samplingConfirmSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm frequency change'**
+  String get samplingConfirmSubmit;
+
+  /// No description provided for @samplingSubmitting.
+  ///
+  /// In en, this message translates to:
+  /// **'Submitting...'**
+  String get samplingSubmitting;
+
+  /// No description provided for @samplingAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Sampling change command accepted.'**
+  String get samplingAccepted;
+
+  /// No description provided for @samplingUnchanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Configuration already matches; no new command created.'**
+  String get samplingUnchanged;
+
+  /// No description provided for @samplingActiveCommandBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'An active command is already in progress for this sensor. Wait for it to finish before submitting a new one.'**
+  String get samplingActiveCommandBlocked;
+
+  /// No description provided for @samplingUncertainTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Submission outcome uncertain'**
+  String get samplingUncertainTitle;
+
+  /// No description provided for @samplingUncertainDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Did not receive a definitive response from the server. Check state and commands before retrying the exact same request.'**
+  String get samplingUncertainDescription;
+
+  /// No description provided for @samplingRecheckState.
+  ///
+  /// In en, this message translates to:
+  /// **'Recheck state & commands'**
+  String get samplingRecheckState;
+
+  /// No description provided for @samplingRetryExact.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry exact request'**
+  String get samplingRetryExact;
+
+  /// No description provided for @samplingDiscardUncertain.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard pending intent'**
+  String get samplingDiscardUncertain;
+
+  /// No description provided for @samplingVersionConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'Configuration version changed on server. Reloaded latest state; please review and confirm again.'**
+  String get samplingVersionConflict;
+
+  /// No description provided for @samplingCommandInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Another command is already active on this sensor. Reloaded command list.'**
+  String get samplingCommandInProgress;
+
+  /// No description provided for @samplingIdempotencyConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'Idempotency key conflict. Cannot retry this request; please reload state.'**
+  String get samplingIdempotencyConflict;
+
+  /// No description provided for @samplingVersionOverflow.
+  ///
+  /// In en, this message translates to:
+  /// **'Configuration version reached maximum limit; cannot write further.'**
+  String get samplingVersionOverflow;
+
+  /// No description provided for @samplingSubmitError.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to submit sampling configuration.'**
+  String get samplingSubmitError;
+
+  /// No description provided for @commandCancelButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel command'**
+  String get commandCancelButton;
+
+  /// No description provided for @commandCancelConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm command cancellation'**
+  String get commandCancelConfirmTitle;
+
+  /// No description provided for @commandCancelConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel before dispatch; desired configuration is retained.'**
+  String get commandCancelConfirmBody;
+
+  /// No description provided for @commandCancelConfirmAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm cancel'**
+  String get commandCancelConfirmAction;
+
+  /// No description provided for @commandCancelling.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelling...'**
+  String get commandCancelling;
+
+  /// No description provided for @commandCancelSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Command cancelled successfully.'**
+  String get commandCancelSuccess;
+
+  /// No description provided for @commandNotCancellable.
+  ///
+  /// In en, this message translates to:
+  /// **'Command cannot be cancelled (already reserved for dispatch, terminal, or unknown history).'**
+  String get commandNotCancellable;
+
+  /// No description provided for @commandCancelError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not cancel command. Reload command details before retrying.'**
+  String get commandCancelError;
+
+  /// No description provided for @commandAttempts.
+  ///
+  /// In en, this message translates to:
+  /// **'Dispatch attempts'**
+  String get commandAttempts;
+
+  /// No description provided for @commandUnknownHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown history'**
+  String get commandUnknownHistory;
+
+  /// No description provided for @commandOrigin.
+  ///
+  /// In en, this message translates to:
+  /// **'Command origin'**
+  String get commandOrigin;
+
+  /// No description provided for @commandOriginClient.
+  ///
+  /// In en, this message translates to:
+  /// **'Client'**
+  String get commandOriginClient;
+
+  /// No description provided for @commandOriginReconciliation.
+  ///
+  /// In en, this message translates to:
+  /// **'Reconciliation'**
+  String get commandOriginReconciliation;
+
+  /// No description provided for @commandRootId.
+  ///
+  /// In en, this message translates to:
+  /// **'Root command'**
+  String get commandRootId;
+
+  /// No description provided for @commandParentId.
+  ///
+  /// In en, this message translates to:
+  /// **'Parent command'**
+  String get commandParentId;
+
+  /// No description provided for @commandStopReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry stop reason'**
+  String get commandStopReason;
+
+  /// No description provided for @commandCancelledAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled at'**
+  String get commandCancelledAt;
+
+  /// No description provided for @commandAcknowledgedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Acknowledged at'**
+  String get commandAcknowledgedAt;
+
+  /// No description provided for @commandCurrentReconciliation.
+  ///
+  /// In en, this message translates to:
+  /// **'Current sensor reconciliation'**
+  String get commandCurrentReconciliation;
+
+  /// No description provided for @twinLive.
+  ///
+  /// In en, this message translates to:
+  /// **'Live'**
+  String get twinLive;
+
+  /// No description provided for @realtimeConnecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting'**
+  String get realtimeConnecting;
+
+  /// No description provided for @realtimeSubscribing.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscribing'**
+  String get realtimeSubscribing;
+
+  /// No description provided for @realtimeSyncing.
+  ///
+  /// In en, this message translates to:
+  /// **'Syncing'**
+  String get realtimeSyncing;
+
+  /// No description provided for @realtimeLive.
+  ///
+  /// In en, this message translates to:
+  /// **'Live'**
+  String get realtimeLive;
+
+  /// No description provided for @realtimeWaitingForSamples.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for samples'**
+  String get realtimeWaitingForSamples;
+
+  /// No description provided for @realtimeInterrupted.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection interrupted'**
+  String get realtimeInterrupted;
+
+  /// No description provided for @realtimeUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Unavailable'**
+  String get realtimeUnavailable;
+
+  /// No description provided for @realtimeUnauthorized.
+  ///
+  /// In en, this message translates to:
+  /// **'Unauthorized'**
+  String get realtimeUnauthorized;
+
+  /// No description provided for @realtimeReconnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Reconnect'**
+  String get realtimeReconnect;
+
+  /// No description provided for @realtimeLatestValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest value'**
+  String get realtimeLatestValue;
+
+  /// No description provided for @realtimeObservedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Measured at'**
+  String get realtimeObservedAt;
+
+  /// No description provided for @realtimeUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit'**
+  String get realtimeUnit;
+
+  /// No description provided for @realtimeGapNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'There may be data gaps in the 30s sliding window. Open the History tab for full data.'**
+  String get realtimeGapNotice;
+
+  /// No description provided for @realtimeStaleNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing stale data from before the connection was interrupted.'**
+  String get realtimeStaleNotice;
+
+  /// No description provided for @realtimeOpenHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Open History tab'**
+  String get realtimeOpenHistory;
+
+  /// No description provided for @videoLibraryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved Videos'**
+  String get videoLibraryTitle;
+
+  /// No description provided for @videoBackToGateway.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Gateway'**
+  String get videoBackToGateway;
+
+  /// No description provided for @videoEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No ready video clips yet.'**
+  String get videoEmpty;
+
+  /// No description provided for @videoLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load saved video list.'**
+  String get videoLoadError;
+
+  /// No description provided for @videoUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved video playback is currently unavailable.'**
+  String get videoUnavailable;
+
+  /// No description provided for @videoLoadMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Load more clips'**
+  String get videoLoadMore;
+
+  /// No description provided for @videoSelectPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a clip from the list to play.'**
+  String get videoSelectPrompt;
+
+  /// No description provided for @videoPlayButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Play video'**
+  String get videoPlayButton;
+
+  /// No description provided for @videoPauseButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get videoPauseButton;
+
+  /// No description provided for @videoCapturedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Captured at'**
+  String get videoCapturedAt;
+
+  /// No description provided for @videoReadyAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready at'**
+  String get videoReadyAt;
+
+  /// No description provided for @videoSizeBytes.
+  ///
+  /// In en, this message translates to:
+  /// **'Size'**
+  String get videoSizeBytes;
+
+  /// No description provided for @videoGrantError.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to obtain playback grant.'**
+  String get videoGrantError;
+
+  /// No description provided for @videoPlaybackError.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load or play video.'**
+  String get videoPlaybackError;
+
+  /// No description provided for @videoLoadingMetadata.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading video metadata...'**
+  String get videoLoadingMetadata;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

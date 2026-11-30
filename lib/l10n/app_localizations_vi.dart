@@ -1071,4 +1071,307 @@ class LVi extends L {
   @override
   String get adminTransferOwnerMultipleOwners =>
       'Tìm thấy nhiều hơn một chủ sở hữu trên trạm này. Dữ liệu không đồng nhất, không thể chuyển giao.';
+
+  @override
+  String get commandHistory => 'Lịch sử lệnh';
+
+  @override
+  String get commandEmpty => 'Chưa có lệnh nào.';
+
+  @override
+  String get commandLoadError => 'Không thể tải lịch sử lệnh.';
+
+  @override
+  String get commandLoadMore => 'Tải thêm';
+
+  @override
+  String get commandCapacity => 'Đã đạt giới hạn hiển thị.';
+
+  @override
+  String get commandPending => 'Đã tiếp nhận';
+
+  @override
+  String get commandPublished => 'Broker đã nhận';
+
+  @override
+  String get commandAcknowledged => 'Đã ghi nhận';
+
+  @override
+  String get commandSucceeded => 'Đã áp dụng';
+
+  @override
+  String get commandFailed => 'Thất bại';
+
+  @override
+  String get commandTimeout => 'Hết hạn';
+
+  @override
+  String get commandCancelled => 'Đã hủy';
+
+  @override
+  String get commandUnknown => 'Chưa xác định';
+
+  @override
+  String get samplingTitle => 'Cấu hình lấy mẫu';
+
+  @override
+  String get samplingDesired => 'Mong muốn';
+
+  @override
+  String get samplingConfirmed => 'Thiết bị xác nhận';
+
+  @override
+  String get samplingUnconfirmed => 'Chưa được xác nhận';
+
+  @override
+  String get samplingUnavailable => 'Chưa có cấu hình';
+
+  @override
+  String get commandViewDetail => 'Xem chi tiết';
+
+  @override
+  String get commandDetail => 'Chi tiết lệnh';
+
+  @override
+  String get commandExpires => 'Hết hạn';
+
+  @override
+  String get commandClose => 'Đóng';
+
+  @override
+  String get samplingChangeButton => 'Đổi tần số';
+
+  @override
+  String get samplingChangeTitle => 'Đổi tần số lấy mẫu';
+
+  @override
+  String get samplingTargetSensor => 'Cảm biến đích';
+
+  @override
+  String get samplingCurrentDesired => 'Tần số mong muốn hiện tại';
+
+  @override
+  String get samplingInputLabel => 'Tần số lấy mẫu (Hz)';
+
+  @override
+  String get samplingInputHint => 'Ví dụ: 1,5 (0 < Hz ≤ 100)';
+
+  @override
+  String get samplingInputInvalid =>
+      'Tần số không hợp lệ (cần 0 < Hz ≤ 100 và khoảng mẫu từ 10.000 µs đến 2^53 µs).';
+
+  @override
+  String get samplingEffectivePreview => 'Tần số hiệu dụng dự kiến';
+
+  @override
+  String get samplingEffectNotice =>
+      'Thao tác chỉ cập nhật cấu hình mong muốn; thiết bị sẽ áp dụng bất đồng bộ khi nhận lệnh.';
+
+  @override
+  String get samplingConfirmSubmit => 'Xác nhận đổi tần số';
+
+  @override
+  String get samplingSubmitting => 'Đang gửi...';
+
+  @override
+  String get samplingAccepted => 'Đã tiếp nhận lệnh đổi tần số.';
+
+  @override
+  String get samplingUnchanged => 'Cấu hình đã khớp, không tạo lệnh mới.';
+
+  @override
+  String get samplingActiveCommandBlocked =>
+      'Đang có lệnh xử lý trên cảm biến này. Vui lòng chờ kết thúc trước khi gửi cấu hình mới.';
+
+  @override
+  String get samplingUncertainTitle => 'Chưa xác định kết quả gửi';
+
+  @override
+  String get samplingUncertainDescription =>
+      'Không nhận được xác nhận rõ ràng từ máy chủ. Hãy kiểm tra lại trạng thái/lệnh trước khi gửi lại đúng yêu cầu cũ.';
+
+  @override
+  String get samplingRecheckState => 'Kiểm tra lại trạng thái & lệnh';
+
+  @override
+  String get samplingRetryExact => 'Gửi lại đúng yêu cầu cũ';
+
+  @override
+  String get samplingDiscardUncertain => 'Bỏ qua yêu cầu cũ';
+
+  @override
+  String get samplingVersionConflict =>
+      'Phiên bản cấu hình đã thay đổi trên máy chủ. Đã tải lại trạng thái mới nhất, vui lòng kiểm tra và xác nhận lại.';
+
+  @override
+  String get samplingCommandInProgress =>
+      'Đang có lệnh khác hoạt động trên cảm biến này. Đã tải lại danh sách lệnh.';
+
+  @override
+  String get samplingIdempotencyConflict =>
+      'Xung đột khóa idempotency. Không thể gửi lại yêu cầu này; vui lòng tải lại trạng thái.';
+
+  @override
+  String get samplingVersionOverflow =>
+      'Phiên bản cấu hình đã đạt giới hạn tối đa, không thể ghi thêm.';
+
+  @override
+  String get samplingSubmitError => 'Không thể gửi cấu hình lấy mẫu.';
+
+  @override
+  String get commandCancelButton => 'Hủy lệnh';
+
+  @override
+  String get commandCancelConfirmTitle => 'Xác nhận hủy lệnh';
+
+  @override
+  String get commandCancelConfirmBody =>
+      'Hủy trước khi gửi; cấu hình mong muốn vẫn được giữ.';
+
+  @override
+  String get commandCancelConfirmAction => 'Xác nhận hủy';
+
+  @override
+  String get commandCancelling => 'Đang hủy...';
+
+  @override
+  String get commandCancelSuccess => 'Đã hủy lệnh thành công.';
+
+  @override
+  String get commandNotCancellable =>
+      'Lệnh không thể hủy (đã cấp quyền gửi, đã kết thúc hoặc lịch sử không xác định).';
+
+  @override
+  String get commandCancelError =>
+      'Không thể hủy lệnh. Vui lòng tải lại chi tiết trước khi thử lại.';
+
+  @override
+  String get commandAttempts => 'Số lượt cấp quyền gửi';
+
+  @override
+  String get commandUnknownHistory => 'Không rõ lịch sử';
+
+  @override
+  String get commandOrigin => 'Nguồn lệnh';
+
+  @override
+  String get commandOriginClient => 'Người dùng (Client)';
+
+  @override
+  String get commandOriginReconciliation => 'Đối soát tự động';
+
+  @override
+  String get commandRootId => 'Lệnh gốc (Root)';
+
+  @override
+  String get commandParentId => 'Lệnh cha (Parent)';
+
+  @override
+  String get commandStopReason => 'Lý do dừng retry';
+
+  @override
+  String get commandCancelledAt => 'Thời điểm hủy';
+
+  @override
+  String get commandAcknowledgedAt => 'Thời điểm thiết bị ghi nhận';
+
+  @override
+  String get commandCurrentReconciliation => 'Đối soát hiện tại của cảm biến';
+
+  @override
+  String get twinLive => 'Trực tiếp';
+
+  @override
+  String get realtimeConnecting => 'Đang kết nối';
+
+  @override
+  String get realtimeSubscribing => 'Đang đăng ký';
+
+  @override
+  String get realtimeSyncing => 'Đang đồng bộ';
+
+  @override
+  String get realtimeLive => 'Trực tiếp';
+
+  @override
+  String get realtimeWaitingForSamples => 'Chờ mẫu';
+
+  @override
+  String get realtimeInterrupted => 'Kết nối gián đoạn';
+
+  @override
+  String get realtimeUnavailable => 'Không khả dụng';
+
+  @override
+  String get realtimeUnauthorized => 'Không có quyền';
+
+  @override
+  String get realtimeReconnect => 'Kết nối lại';
+
+  @override
+  String get realtimeLatestValue => 'Giá trị gần nhất';
+
+  @override
+  String get realtimeObservedAt => 'Thời điểm đo';
+
+  @override
+  String get realtimeUnit => 'Đơn vị';
+
+  @override
+  String get realtimeGapNotice =>
+      'Có thể có khoảng trống dữ liệu trong cửa sổ trượt 30 giây. Vui lòng kiểm tra tab Lịch sử để xem đầy đủ.';
+
+  @override
+  String get realtimeStaleNotice =>
+      'Đang hiển thị dữ liệu cũ trước khi kết nối gián đoạn.';
+
+  @override
+  String get realtimeOpenHistory => 'Mở tab Lịch sử';
+
+  @override
+  String get videoLibraryTitle => 'Video đã lưu';
+
+  @override
+  String get videoBackToGateway => 'Quay lại Gateway';
+
+  @override
+  String get videoEmpty => 'Chưa có video nào sẵn sàng.';
+
+  @override
+  String get videoLoadError => 'Không thể tải danh sách video.';
+
+  @override
+  String get videoUnavailable =>
+      'Tính năng phát video đã lưu hiện không khả dụng.';
+
+  @override
+  String get videoLoadMore => 'Tải thêm clip';
+
+  @override
+  String get videoSelectPrompt =>
+      'Chọn một clip từ danh sách bên cạnh để phát.';
+
+  @override
+  String get videoPlayButton => 'Phát video';
+
+  @override
+  String get videoPauseButton => 'Tạm dừng';
+
+  @override
+  String get videoCapturedAt => 'Thời gian ghi';
+
+  @override
+  String get videoReadyAt => 'Sẵn sàng lúc';
+
+  @override
+  String get videoSizeBytes => 'Kích thước';
+
+  @override
+  String get videoGrantError => 'Lỗi cấp quyền phát video.';
+
+  @override
+  String get videoPlaybackError => 'Không thể tải hoặc phát video.';
+
+  @override
+  String get videoLoadingMetadata => 'Đang tải thông tin video...';
 }
