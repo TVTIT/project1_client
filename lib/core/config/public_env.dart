@@ -6,6 +6,16 @@ const publicEnvKeys = {
   'SUPABASE_ANON_KEY',
   'ENVIRONMENT',
   'BACKEND_WS_URL',
+  'CLIENT_SENSOR_CONTROL_ENABLED',
+  'CLIENT_COMMAND_CANCEL_ENABLED',
+  'CLIENT_VIDEO_PLAYBACK_ORIGIN',
+};
+
+const _requiredPublicEnvKeys = {
+  'BACKEND_API_BASE_URL',
+  'SUPABASE_URL',
+  'SUPABASE_ANON_KEY',
+  'ENVIRONMENT',
 };
 
 /// Single-line subset: KEY=value, optional paired quotes, blank/full comments.
@@ -55,13 +65,41 @@ Map<String, String> validatePublicEnv(
   )) {
     throw const FormatException('Giá trị cấu hình không hợp lệ.');
   }
-  for (final key in publicEnvKeys.where((key) => key != 'BACKEND_WS_URL')) {
+  for (final key in _requiredPublicEnvKeys) {
     if (env[key] == null || env[key]!.isEmpty) {
       throw const FormatException('Thiếu cấu hình bắt buộc.');
     }
   }
   if (!{'development', 'staging', 'production'}.contains(env['ENVIRONMENT'])) {
     throw const FormatException('ENVIRONMENT không hợp lệ.');
+  }
+  for (final name in [
+    'CLIENT_SENSOR_CONTROL_ENABLED',
+    'CLIENT_COMMAND_CANCEL_ENABLED',
+  ]) {
+    final value = env[name];
+    if (value != null && value != 'true' && value != 'false') {
+      throw const FormatException('Cờ tính năng không hợp lệ.');
+    }
+  }
+  if (env['CLIENT_COMMAND_CANCEL_ENABLED'] == 'true' &&
+      env['CLIENT_SENSOR_CONTROL_ENABLED'] != 'true') {
+    throw const FormatException('Hủy lệnh cần bật điều khiển cảm biến.');
+  }
+  final playbackOrigin = env['CLIENT_VIDEO_PLAYBACK_ORIGIN'];
+  if (playbackOrigin != null && playbackOrigin.isNotEmpty) {
+    final uri = Uri.tryParse(playbackOrigin);
+    if (uri == null ||
+        uri.scheme != 'https' ||
+        !uri.hasAuthority ||
+        uri.host.isEmpty ||
+        uri.userInfo.isNotEmpty ||
+        (uri.path.isNotEmpty && uri.path != '/') ||
+        uri.hasQuery ||
+        uri.hasFragment) {
+      throw const FormatException('Origin phát video không hợp lệ.');
+    }
+    env['CLIENT_VIDEO_PLAYBACK_ORIGIN'] = uri.origin;
   }
   final key = env['SUPABASE_ANON_KEY']!;
   if (key == 'replace_with_public_anon_key') {
