@@ -5,8 +5,10 @@ import 'package:kite_ui/kite_ui.dart';
 
 import '../../../core/auth/permissions.dart';
 import '../../../core/auth/session.dart';
+import '../../../core/config/app_config.dart';
 import '../../../core/network/api_exception.dart';
 import '../../../core/router/routes.dart';
+import '../../../core/utils/date_time_format.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../shared/widgets/metadata_edit_launcher.dart';
 import '../../../shared/widgets/states.dart';
@@ -75,16 +77,7 @@ class _GatewayDetailScreenState extends ConsumerState<GatewayDetailScreen> {
     super.dispose();
   }
 
-  String _formatDate(DateTime? dt) {
-    if (dt == null) return '—';
-    final utc = dt.toUtc();
-    final y = utc.year.toString().padLeft(4, '0');
-    final m = utc.month.toString().padLeft(2, '0');
-    final d = utc.day.toString().padLeft(2, '0');
-    final hh = utc.hour.toString().padLeft(2, '0');
-    final mm = utc.minute.toString().padLeft(2, '0');
-    return '$y-$m-$d $hh:$mm UTC';
-  }
+  String _formatDate(DateTime? dt) => formatLocalDateTimeOrDash(dt);
 
   @override
   Widget build(BuildContext context) {
@@ -197,6 +190,15 @@ class _GatewayDetailScreenState extends ConsumerState<GatewayDetailScreen> {
                     onPressed: () =>
                         context.go(R.gatewayTwin(widget.gatewayId)),
                     child: Text(l.twinOpen),
+                  ),
+                if (state.membershipRole != null &&
+                    AppConfig.currentOrNull?.videoPlaybackOrigin != null)
+                  KiteButton.outline(
+                    key: const ValueKey('gateway-videos-btn'),
+                    onPressed: () =>
+                        context.go(R.gatewayVideos(widget.gatewayId)),
+                    leading: const Icon(Icons.video_library_outlined, size: 16),
+                    child: Text(l.videoLibraryTitle),
                   ),
                 if (isPlatformAdmin) ...[
                   KiteButton.outline(

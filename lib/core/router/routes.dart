@@ -21,6 +21,9 @@ abstract final class R {
   static const gatewayProvision = '/gateways/provision';
   static const gatewayDetailPattern = '/gateways/:gatewayId';
   static String gatewayDetail(String gatewayId) => '/gateways/$gatewayId';
+  static const gatewayVideosPattern = '/gateways/:gatewayId/videos';
+  static String gatewayVideos(String gatewayId) =>
+      '/gateways/$gatewayId/videos';
   static const adminUsers = '/admin/users';
   static const account = '/account';
   static const license = '/license';

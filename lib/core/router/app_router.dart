@@ -10,6 +10,7 @@ import '../../features/digital_twin/presentation/twin_list_screen.dart';
 import '../../features/gateways/presentation/gateway_detail_screen.dart';
 import '../../features/gateways/presentation/gateway_list_screen.dart';
 import '../../features/gateways/presentation/gateway_provision_screen.dart';
+import '../../features/media/presentation/gateway_videos_screen.dart';
 import '../../features/system/error_screen.dart';
 import '../../features/system/license_screen.dart';
 import '../../features/users/presentation/user_list_screen.dart';
@@ -122,6 +123,12 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: R.gatewayDetailPattern,
             builder: (_, state) => GatewayDetailScreen(
+              gatewayId: state.pathParameters['gatewayId'] ?? '',
+            ),
+          ),
+          GoRoute(
+            path: R.gatewayVideosPattern,
+            builder: (_, state) => GatewayVideosScreen(
               gatewayId: state.pathParameters['gatewayId'] ?? '',
             ),
           ),
