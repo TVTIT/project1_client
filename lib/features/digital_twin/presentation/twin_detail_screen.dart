@@ -5,9 +5,12 @@ import 'package:kite_ui/kite_ui.dart';
 
 import '../../../core/auth/permissions.dart';
 import '../../../core/auth/session.dart';
+import '../../../core/config/app_config.dart';
 import '../../../core/network/api_exception.dart';
 import '../../../core/router/routes.dart';
+import '../../../core/utils/date_time_format.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../../shared/widgets/realtime_telemetry_launcher.dart';
 import '../../../shared/widgets/states.dart';
 import '../../../shared/widgets/temporal_history_controls.dart';
 import '../../../shared/widgets/temporal_history_panel.dart';
@@ -18,9 +21,14 @@ import '../data/digital_twin_dto.dart';
 import '../data/twin_json_display.dart';
 import '../providers/digital_twin_providers.dart';
 import '../providers/metadata_edit_provider.dart';
+import '../providers/sensor_command_provider.dart';
+import '../providers/sensor_control_provider.dart';
 import '../providers/twin_detail_provider.dart';
 import '../providers/twin_list_provider.dart';
 import 'edit_metadata_dialog.dart';
+import 'sampling_change_dialog.dart';
+import 'sampling_snapshot_card.dart';
+import 'sensor_command_panel.dart';
 
 /// Read-only detail. C8 can add a lazy history pane for [entityId] (raw URN)
 /// alongside these panes, without importing Gateway presentation internals.
@@ -91,25 +99,38 @@ class _TwinDetailScreenState extends ConsumerState<TwinDetailScreen> {
             // Tabs
             Builder(
               builder: (context) {
+                final wsConfigured =
+                    AppConfig.currentOrNull?.backendWsUrl?.trim().isNotEmpty ==
+                    true;
                 final tabs = entity!.type == EntityType.sensor
-                    ? [l.twinInformation, l.twinState, l.twinHistory]
+                    ? [
+                        l.twinInformation,
+                        l.twinState,
+                        l.twinHistory,
+                        if (wsConfigured) l.twinLive,
+                      ]
                     : [l.twinInformation, l.twinState];
                 final currentTab = _tab >= tabs.length ? 0 : _tab;
-                return Row(
-                  children: [
-                    for (int i = 0; i < tabs.length; i++)
-                      Expanded(
-                        child: TextButton(
-                          style: TextButton.styleFrom(
-                            backgroundColor: currentTab == i
-                                ? colors.muted
-                                : null,
+                return SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Row(
+                    children: [
+                      for (int i = 0; i < tabs.length; i++)
+                        Padding(
+                          padding: const EdgeInsets.only(right: KiteSpace.xs),
+                          child: TextButton(
+                            key: ValueKey('twin-tab-$i'),
+                            style: TextButton.styleFrom(
+                              backgroundColor: currentTab == i
+                                  ? colors.muted
+                                  : null,
+                            ),
+                            onPressed: () => setState(() => _tab = i),
+                            child: Text(tabs[i]),
                           ),
-                          onPressed: () => setState(() => _tab = i),
-                          child: Text(tabs[i]),
                         ),
-                      ),
-                  ],
+                    ],
+                  ),
                 );
               },
             ),
@@ -135,6 +156,24 @@ class _TwinDetailScreenState extends ConsumerState<TwinDetailScreen> {
                     sensorUrn: entity.urn,
                     unit: detail?.displayUnit,
                     sensorName: detail?.name?.value,
+                  );
+                },
+              )
+            else if (_tab == 3 &&
+                entity.type == EntityType.sensor &&
+                AppConfig.currentOrNull?.backendWsUrl?.trim().isNotEmpty ==
+                    true)
+              Consumer(
+                builder: (context, ref, _) {
+                  final detail = ref
+                      .watch(twinDetailProvider(entity!.urn))
+                      .detail;
+                  return ref.watch(realtimeTelemetryBuilderProvider)(
+                    context,
+                    sensorUrn: entity.urn,
+                    unit: detail?.displayUnit,
+                    sensorName: detail?.name?.value,
+                    onOpenHistory: () => setState(() => _tab = 2),
                   );
                 },
               ),
@@ -745,13 +784,110 @@ class _TwinStatePaneState extends ConsumerState<_TwinStatePane> {
     }, fireImmediately: true);
   }
 
+  GatewayRole? _resolveMembershipRole(WidgetRef ref, String gatewayId) {
+    GatewayRole? role;
+    final members = ref.watch(twinMemberGatewaysProvider).asData?.value;
+    for (final gw in members ?? const <GatewayItem>[]) {
+      if (gw.gatewayId == gatewayId) {
+        role = gw.role;
+      }
+    }
+    final gwDetail = ref.watch(gatewayDetailProvider(gatewayId));
+    if (gwDetail.status == GatewayDetailStatus.loaded) {
+      role = gwDetail.membershipRole;
+    } else {
+      final gwList = ref.watch(gatewayListProvider);
+      for (final gw in gwList.gateways) {
+        if (gw.gatewayId == gatewayId) {
+          role = gw.role;
+          break;
+        }
+      }
+    }
+    return role;
+  }
+
   @override
   Widget build(BuildContext context) {
     final state = ref.watch(twinStateViewProvider(widget.entityId));
+    final controlEnabled =
+        AppConfig.currentOrNull?.sensorControlEnabled == true;
     final l = L.of(context);
     final data = state.state;
+    final parsedUrn = EntityUrn.parse(widget.entityId);
+    final isSensor = parsedUrn.type == EntityType.sensor;
+    final membershipRole = isSensor
+        ? _resolveMembershipRole(ref, parsedUrn.gatewayId)
+        : null;
+    final canWrite =
+        isSensor &&
+        (membershipRole == GatewayRole.owner ||
+            membershipRole == GatewayRole.operator);
+
+    if (controlEnabled && isSensor) {
+      ref.listen(sensorCommandListProvider(widget.entityId), (previous, next) {
+        final error = next.error;
+        if (error is ApiException &&
+            (error.isUnauthorized || error.isForbidden || error.isNotFound)) {
+          ref
+              .read(twinStateViewProvider(widget.entityId).notifier)
+              .invalidateForDenial(error);
+        }
+      });
+      ref.listen(sensorControlProvider(widget.entityId), (previous, next) {
+        if (previous?.uncertain == true &&
+            !next.uncertain &&
+            next.receipt != null &&
+            previous?.receipt != next.receipt) {
+          ref.read(twinStateViewProvider(widget.entityId).notifier).loadState();
+          ref.read(sensorCommandListProvider(widget.entityId).notifier).load();
+          final receipt = next.receipt!;
+          if (mounted) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(
+                  receipt.status == 'pending'
+                      ? l.samplingAccepted
+                      : l.samplingUnchanged,
+                ),
+              ),
+            );
+            if (receipt.status == 'pending' && receipt.commandId != null) {
+              showCommandDetailDialog(
+                context,
+                entityId: widget.entityId,
+                commandId: receipt.commandId!,
+                canWrite: canWrite,
+              );
+            }
+          }
+        }
+      });
+    }
+
+    final commandList = controlEnabled && isSensor
+        ? ref.watch(sensorCommandListProvider(widget.entityId))
+        : null;
+    final hasActiveCommand =
+        commandList?.items.any(
+          (c) =>
+              const {'pending', 'published', 'acknowledged'}.contains(c.status),
+        ) ??
+        false;
+    final controlState = controlEnabled && isSensor
+        ? ref.watch(sensorControlProvider(widget.entityId))
+        : null;
+
+    String? uncertainErrorText;
+    if (controlState?.uncertain == true && controlState?.error != null) {
+      final err = controlState!.error!;
+      uncertainErrorText = err is ApiException && err.requestId != null
+          ? '${l.samplingSubmitError} (Request ID: ${err.requestId})'
+          : l.samplingSubmitError;
+    }
+
     String date(DateTime? value) =>
-        value?.toUtc().toIso8601String() ?? l.twinNoData;
+        value != null ? formatLocalDateTime(value) : l.twinNoData;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -767,6 +903,61 @@ class _TwinStatePaneState extends ConsumerState<_TwinStatePane> {
                       .loadState(),
           ),
         if (data != null) ...[
+          if (data.type == 'Sensor' &&
+              controlEnabled &&
+              data.samplingSnapshot != null) ...[
+            SamplingSnapshotCard(
+              snapshot: data.samplingSnapshot!,
+              canWrite: canWrite,
+              hasActiveCommand: hasActiveCommand,
+              uncertain: controlState?.uncertain ?? false,
+              submitting: controlState?.submitting ?? false,
+              uncertainError: uncertainErrorText,
+              onChangeFrequency: () async {
+                ref
+                    .read(sensorControlProvider(widget.entityId).notifier)
+                    .clearOutcome();
+                final receipt = await showSamplingChangeDialog(
+                  context,
+                  entityId: widget.entityId,
+                  snapshot: data.samplingSnapshot!,
+                );
+                if (!context.mounted || receipt == null) return;
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(
+                      receipt.status == 'pending'
+                          ? l.samplingAccepted
+                          : l.samplingUnchanged,
+                    ),
+                  ),
+                );
+                if (receipt.status == 'pending' && receipt.commandId != null) {
+                  await showCommandDetailDialog(
+                    context,
+                    entityId: widget.entityId,
+                    commandId: receipt.commandId!,
+                    canWrite: canWrite,
+                  );
+                }
+              },
+              onRecheckUncertain: () {
+                ref
+                    .read(twinStateViewProvider(widget.entityId).notifier)
+                    .loadState();
+                ref
+                    .read(sensorCommandListProvider(widget.entityId).notifier)
+                    .load();
+              },
+              onRetryUncertain: () => ref
+                  .read(sensorControlProvider(widget.entityId).notifier)
+                  .retryUncertain(),
+              onDiscardUncertain: () => ref
+                  .read(sensorControlProvider(widget.entityId).notifier)
+                  .clearUncertain(),
+            ),
+            const SizedBox(height: KiteSpace.xl),
+          ],
           Text(l.twinReadOnly, style: KiteText.of(context).muted),
           const SizedBox(height: KiteSpace.md),
           Text('reported_state', style: KiteText.of(context).large),
@@ -779,6 +970,10 @@ class _TwinStatePaneState extends ConsumerState<_TwinStatePane> {
           Text('${l.twinVersion}: ${data.desiredVersion}'),
           Text('${l.twinDesiredAt}: ${date(data.lastDesiredAt)}'),
           Text('${l.twinModifiedAt}: ${date(data.updatedAt)}'),
+          if (data.type == 'Sensor' && controlEnabled) ...[
+            const SizedBox(height: KiteSpace.xl),
+            SensorCommandPanel(entityId: widget.entityId, canWrite: canWrite),
+          ],
         ],
       ],
     );

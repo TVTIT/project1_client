@@ -86,6 +86,25 @@ void main() {
     signIn();
     expect(container.read(twinStateViewProvider(sensorUrn)).state, isNotNull);
   });
+
+  test(
+    'denial from another sensor request fences and clears the state view',
+    () async {
+      final notifier = container.read(
+        twinStateViewProvider(sensorUrn).notifier,
+      );
+      await notifier.loadState();
+      notifier.invalidateForDenial(
+        const ApiException(
+          statusCode: 404,
+          code: 'not_found',
+          message: 'not found',
+        ),
+      );
+      expect(container.read(twinStateViewProvider(sensorUrn)).state, isNull);
+      expect(container.read(sessionProvider).isAuthenticated, isTrue);
+    },
+  );
   test(
     'identity switch releases in-flight lock and fences old success',
     () async {

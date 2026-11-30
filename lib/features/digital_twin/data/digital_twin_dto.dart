@@ -2,6 +2,8 @@ import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 
+import 'sampling_snapshot.dart';
+
 /// Reject calendar normalization, offsets and sub-microsecond precision.
 DateTime parseTwinUtc(Object? value) {
   if (value is! String ||
@@ -178,6 +180,7 @@ class TwinStateResponse {
     this.lastReportedAt,
     this.lastDesiredAt,
     this.updatedAt,
+    this.samplingSnapshot,
   });
 
   final String id;
@@ -199,6 +202,7 @@ class TwinStateResponse {
   final DateTime? lastReportedAt;
   final DateTime? lastDesiredAt;
   final DateTime? updatedAt;
+  final SamplingSnapshot? samplingSnapshot;
 
   factory TwinStateResponse.fromJson(Map<String, dynamic> json) {
     return TwinStateResponse(
@@ -213,6 +217,7 @@ class TwinStateResponse {
           : const <String, dynamic>{},
       reportedVersion: json['reported_version']?.toString() ?? '0',
       desiredVersion: json['desired_version']?.toString() ?? '0',
+      samplingSnapshot: SamplingSnapshot.fromJson(json),
       lastReportedAt: json['last_reported_at'] != null
           ? DateTime.tryParse(json['last_reported_at'].toString())?.toUtc()
           : null,

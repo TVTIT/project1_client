@@ -73,6 +73,16 @@ class TwinStateViewNotifier extends Notifier<TwinStateViewState> {
     return _inFlight!;
   }
 
+  /// Clears permission-scoped state and invalidates any in-flight read.
+  void invalidateForDenial(ApiException error) {
+    if (!error.isUnauthorized && !error.isForbidden && !error.isNotFound) {
+      return;
+    }
+    _seq++;
+    _inFlight = null;
+    state = TwinStateViewState(error: error);
+  }
+
   Future<void> _performLoad() async {
     final expectedEpoch = ref.read(sessionProvider.notifier).sessionEpoch;
     final expectedUserId = ref.read(currentUserProvider)?.userId;
