@@ -6,6 +6,7 @@ import 'package:kite_ui/kite_ui.dart';
 import '../../../core/auth/session.dart';
 import '../../../core/network/api_exception.dart';
 import '../../../core/router/routes.dart';
+import '../../../core/utils/date_time_format.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../shared/widgets/states.dart';
 import '../../gateways/data/gateway_dto.dart';
@@ -458,5 +459,5 @@ class _TwinListScreenState extends ConsumerState<TwinListScreen> {
     );
   }
 
-  String _date(DateTime? date) => date?.toUtc().toIso8601String() ?? '—';
+  String _date(DateTime? date) => formatLocalDateTimeOrDash(date);
 }

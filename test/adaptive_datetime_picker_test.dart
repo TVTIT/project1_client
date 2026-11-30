@@ -101,7 +101,7 @@ void main() {
     test('formatLocalIsoDate formats DateTime to local representation', () {
       final now = DateTime.now();
       final localExpected =
-          '${now.year.toString().padLeft(4, '0')}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')} '
+          '${now.day.toString().padLeft(2, '0')}/${now.month.toString().padLeft(2, '0')}/${now.year.toString().padLeft(4, '0')} '
           '${now.hour.toString().padLeft(2, '0')}:${now.minute.toString().padLeft(2, '0')}:${now.second.toString().padLeft(2, '0')}';
       expect(formatLocalIsoDate(now), localExpected);
 
@@ -297,7 +297,7 @@ void main() {
           find.byKey(const ValueKey('temporal-start-time-field')),
         );
         expect(startField.controller?.text, isNotNull);
-        expect(startField.controller?.text.startsWith('2026-10-24'), isTrue);
+        expect(startField.controller?.text.startsWith('24/10/2026'), isTrue);
       },
     );
   });

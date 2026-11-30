@@ -9,6 +9,7 @@ import '../../../core/auth/permissions.dart';
 import '../../../core/auth/session.dart';
 import '../../../core/network/api_exception.dart';
 import '../../../core/network/uuid_utils.dart';
+import '../../../core/utils/date_time_format.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/gateway_dto.dart';
 import '../data/gateway_repository.dart';
@@ -84,16 +85,7 @@ class _MqttCredentialDialogState extends ConsumerState<MqttCredentialDialog> {
     _isSecretRevealed = false;
   }
 
-  String _formatDate(DateTime? dt) {
-    if (dt == null) return '—';
-    final utc = dt.toUtc();
-    final y = utc.year.toString().padLeft(4, '0');
-    final m = utc.month.toString().padLeft(2, '0');
-    final d = utc.day.toString().padLeft(2, '0');
-    final hh = utc.hour.toString().padLeft(2, '0');
-    final mm = utc.minute.toString().padLeft(2, '0');
-    return '$y-$m-$d $hh:$mm UTC';
-  }
+  String _formatDate(DateTime? dt) => formatLocalDateTimeOrDash(dt);
 
   Future<void> _loadMetadata() async {
     final gatewayId = _gatewayIdController.text.trim();

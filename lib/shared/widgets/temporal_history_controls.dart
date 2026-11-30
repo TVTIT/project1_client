@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:kite_ui/kite_ui.dart';
 
+import '../../core/utils/date_time_format.dart';
 import '../../features/digital_twin/data/digital_twin_dto.dart';
 import '../../l10n/app_localizations.dart';
 
@@ -40,17 +41,32 @@ DateTime? parseStrictUtcDate(String input) {
 }
 
 /// Parses user-inputted local date-time string strictly without calendar normalization.
-/// Accepts YYYY-MM-DD HH:mm, YYYY-MM-DD HH:mm:ss, or YYYY-MM-DD HH:mm:ss.ffffff.
+/// Accepts `dd/MM/yyyy HH:mm(:ss)(.ffffff)` and `yyyy-MM-dd HH:mm(:ss)(.ffffff)`.
 DateTime? parseStrictLocalDate(String input) {
   final trimmed = input.trim();
-  final match = RegExp(
-    r'^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})(?::(\d{2}))?(?:\.(\d{1,6}))?Z?$',
+  final dmyMatch = RegExp(
+    r'^(\d{2})/(\d{2})/(\d{4})[ T](\d{2}):(\d{2})(?::(\d{2}))?(?:\.(\d{1,6}))?$',
   ).firstMatch(trimmed);
+  final ymdMatch = dmyMatch == null
+      ? RegExp(
+          r'^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})(?::(\d{2}))?(?:\.(\d{1,6}))?Z?$',
+        ).firstMatch(trimmed)
+      : null;
+  final match = dmyMatch ?? ymdMatch;
   if (match == null) return null;
 
-  final y = int.parse(match.group(1)!);
-  final m = int.parse(match.group(2)!);
-  final d = int.parse(match.group(3)!);
+  final int y;
+  final int m;
+  final int d;
+  if (dmyMatch != null) {
+    d = int.parse(match.group(1)!);
+    m = int.parse(match.group(2)!);
+    y = int.parse(match.group(3)!);
+  } else {
+    y = int.parse(match.group(1)!);
+    m = int.parse(match.group(2)!);
+    d = int.parse(match.group(3)!);
+  }
   final h = int.parse(match.group(4)!);
   final min = int.parse(match.group(5)!);
   final s = match.group(6) != null ? int.parse(match.group(6)!) : 0;
@@ -75,23 +91,9 @@ DateTime? parseStrictLocalDate(String input) {
   return dt;
 }
 
-/// Formats DateTime into user's local timezone representation (YYYY-MM-DD HH:mm:ss).
-String formatLocalIsoDate(DateTime dt, {bool includeMicroseconds = false}) {
-  final local = dt.toLocal();
-  final y = local.year.toString().padLeft(4, '0');
-  final m = local.month.toString().padLeft(2, '0');
-  final d = local.day.toString().padLeft(2, '0');
-  final hh = local.hour.toString().padLeft(2, '0');
-  final mm = local.minute.toString().padLeft(2, '0');
-  final ss = local.second.toString().padLeft(2, '0');
-  if (includeMicroseconds) {
-    final fracUs = local.millisecond * 1000 + local.microsecond;
-    if (fracUs > 0) {
-      return '$y-$m-$d $hh:$mm:$ss.${fracUs.toString().padLeft(6, '0')}';
-    }
-  }
-  return '$y-$m-$d $hh:$mm:$ss';
-}
+/// Formats DateTime into user's local timezone representation (`dd/MM/yyyy HH:mm:ss`).
+String formatLocalIsoDate(DateTime dt, {bool includeMicroseconds = false}) =>
+    formatLocalDateTime(dt, includeMicroseconds: includeMicroseconds);
 
 /// Formats the timezone offset of the given DateTime (e.g. UTC+07:00).
 String formatTimezoneOffset(DateTime dt) {

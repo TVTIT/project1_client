@@ -6,6 +6,7 @@ import 'package:kite_ui/kite_ui.dart';
 import '../../../core/auth/permissions.dart';
 import '../../../core/network/api_exception.dart';
 import '../../../core/router/routes.dart';
+import '../../../core/utils/date_time_format.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../shared/widgets/states.dart';
 import '../data/gateway_dto.dart';
@@ -102,16 +103,7 @@ class _GatewayListScreenState extends ConsumerState<GatewayListScreen> {
     });
   }
 
-  String _formatDate(DateTime? dt) {
-    if (dt == null) return '—';
-    final utc = dt.toUtc();
-    final y = utc.year.toString().padLeft(4, '0');
-    final m = utc.month.toString().padLeft(2, '0');
-    final d = utc.day.toString().padLeft(2, '0');
-    final hh = utc.hour.toString().padLeft(2, '0');
-    final mm = utc.minute.toString().padLeft(2, '0');
-    return '$y-$m-$d $hh:$mm UTC';
-  }
+  String _formatDate(DateTime? dt) => formatLocalDateTimeOrDash(dt);
 
   @override
   Widget build(BuildContext context) {
