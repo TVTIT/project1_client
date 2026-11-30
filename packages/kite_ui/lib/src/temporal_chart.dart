@@ -263,7 +263,13 @@ class _KiteTemporalChartState extends State<KiteTemporalChart> {
                         ),
                       ),
                       const SizedBox(width: KiteSpace.xs),
-                      Text(s.name, style: t.small),
+                      Flexible(
+                        child: Text(
+                          s.name,
+                          style: t.small,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
                     ],
                   ),
               ],
