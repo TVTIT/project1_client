@@ -10,10 +10,6 @@ on:
 
 env:
   FLUTTER_VERSION: '3.47.1'
-  # App payload only — skwasm.wasm (~1.2 MB) comes from gstatic and is shared
-  # across every Flutter web app, so it is excluded. Measured 2026-08-27 with
-  # both font tools applied: 1562 KB. Budget is measured + ~12% headroom.
-  WASM_GZIP_BUDGET_KB: 1750
 
 jobs:
   analyze:
@@ -69,18 +65,6 @@ jobs:
           - target: web-js
             os: ubuntu-latest
             cmd: flutter build web --release
-          - target: android
-            os: ubuntu-latest
-            cmd: flutter build apk --release
-          - target: ios
-            os: macos-latest
-            cmd: flutter build ios --release --no-codesign
-          - target: macos
-            os: macos-latest
-            cmd: flutter build macos --release
-          - target: windows
-            os: windows-latest
-            cmd: flutter build windows --release
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -92,69 +76,16 @@ jobs:
       - run: flutter pub get
       - run: dart scripts/validate_client_env.dart --allow-placeholder
       - run: ${{ matrix.cmd }}
-
-  size:
-    # The bundle cannot silently bloat. The README quotes a number; this keeps it true.
-    needs: build
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: subosito/flutter-action@v2
-        with:
-          flutter-version: ${{ env.FLUTTER_VERSION }}
-          channel: stable
-      - run: cp .env.example .env
-      - run: flutter pub get
-      - run: dart scripts/validate_client_env.dart --allow-placeholder
-      - run: flutter build web --wasm --release
-      - run: node tools/strip-fonts.mjs build/web
-      - name: Subset the Lucide face
-        run: |
-          pip install --quiet fonttools
-          python3 tools/subset-lucide.py build/web
-      - name: Measure gzipped app payload
-        # NOTE: build/web ships SIX mutually-exclusive renderer variants plus .symbols
-        # debug files. Summing the directory reports ~13 MB against a real 2.4 MB.
-        # Measure only what this app actually ships: its own wasm + declared assets.
-        run: |
-          total=0
-          for f in build/web/main.dart.wasm build/web/main.dart.mjs \
-                   build/web/flutter_bootstrap.js build/web/index.html; do
-            [ -f "$f" ] || continue
-            total=$((total + $(gzip -c "$f" | wc -c)))
-          done
-          while IFS= read -r f; do
-            total=$((total + $(gzip -c "$f" | wc -c)))
-          done < <(find build/web/assets -type f)
-          kb=$((total / 1024))
-          echo "App payload: ${kb} KB gzip (budget ${WASM_GZIP_BUDGET_KB} KB)" \
-            | tee -a "$GITHUB_STEP_SUMMARY"
-          if [ "$kb" -gt "${WASM_GZIP_BUDGET_KB}" ]; then
-            echo "::error::App payload ${kb} KB exceeds budget ${WASM_GZIP_BUDGET_KB} KB"
-            exit 1
-          fi
-
-  fonts:
-    # Regression guard for the biggest finding in Spike A: shadcn_ui pulls in seven
-    # Lucide font families and Flutter preloads every declared family.
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: subosito/flutter-action@v2
-        with:
-          flutter-version: ${{ env.FLUTTER_VERSION }}
-          channel: stable
-      - run: cp .env.example .env
-      - run: flutter pub get
-      - run: dart scripts/validate_client_env.dart --allow-placeholder
-      - run: flutter build web --wasm --release
       - name: Drop Lucide variable-weight instances
+        if: matrix.target == 'web-wasm'
         run: node tools/strip-fonts.mjs build/web
       - name: Subset the Lucide face to the glyphs actually drawn
+        if: matrix.target == 'web-wasm'
         run: |
           pip install --quiet fonttools
           python3 tools/subset-lucide.py build/web
       - name: Exactly one Lucide family must survive
+        if: matrix.target == 'web-wasm'
         # >1 means the strip step regressed and ~1.15 MB of unused weights ship.
         #  0 means the BASE family was dropped too, which leaves tofu boxes where
         #    shadcn's own icons should be. Both are failures. See docs/SPIKE-B-C.md

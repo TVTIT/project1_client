@@ -64,7 +64,7 @@ class PlaceholderScreen extends ConsumerWidget {
                   ),
                 ),
                 const SizedBox(height: KiteSpace.xl),
-      
+
                 // Status card
                 KiteCard(
                   child: Column(

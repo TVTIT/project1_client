@@ -17,7 +17,7 @@ class PanelCommands implements SensorCommandRepository {
   static final command = SensorCommand(
     commandId: '00000000-0000-4000-8000-000000000001',
     entityId: 'urn:ngsi-ld:Sensor:gw:s1',
-    status: 'pending',
+    status: 'succeeded', // A terminal command does not trigger polling.
     issuedAt: DateTime.utc(2026, 11, 30),
     expiresAt: DateTime.utc(2026, 12),
   );
