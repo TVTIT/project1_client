@@ -6,6 +6,7 @@ import 'package:kite_ui/kite_ui.dart';
 import '../../../core/auth/permissions.dart';
 import '../../../core/network/api_exception.dart';
 import '../../../core/router/routes.dart';
+import '../../../core/utils/date_time_format.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../shared/widgets/states.dart';
 import '../data/gateway_dto.dart';
@@ -102,16 +103,7 @@ class _GatewayListScreenState extends ConsumerState<GatewayListScreen> {
     });
   }
 
-  String _formatDate(DateTime? dt) {
-    if (dt == null) return '—';
-    final utc = dt.toUtc();
-    final y = utc.year.toString().padLeft(4, '0');
-    final m = utc.month.toString().padLeft(2, '0');
-    final d = utc.day.toString().padLeft(2, '0');
-    final hh = utc.hour.toString().padLeft(2, '0');
-    final mm = utc.minute.toString().padLeft(2, '0');
-    return '$y-$m-$d $hh:$mm UTC';
-  }
+  String _formatDate(DateTime? dt) => formatLocalDateTimeOrDash(dt);
 
   @override
   Widget build(BuildContext context) {
@@ -469,6 +461,10 @@ class _GatewayListScreenState extends ConsumerState<GatewayListScreen> {
                     ),
                   ],
                   const SizedBox(height: KiteSpace.md),
+                  TextButton(
+                    onPressed: () => context.go(R.gatewayTwin(item.gatewayId)),
+                    child: Text(l.twinOpen),
+                  ),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -602,11 +598,25 @@ class _GatewayListScreenState extends ConsumerState<GatewayListScreen> {
                             ),
                           ),
                           DataCell(
-                            Text(
-                              item.name,
-                              style: t.small.copyWith(
-                                fontWeight: FontWeight.w500,
-                              ),
+                            Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text(
+                                  item.name,
+                                  style: t.small.copyWith(
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                ),
+                                IconButton(
+                                  tooltip: l.twinOpen,
+                                  icon: const Icon(
+                                    Icons.hub_outlined,
+                                    size: 16,
+                                  ),
+                                  onPressed: () =>
+                                      context.go(R.gatewayTwin(item.gatewayId)),
+                                ),
+                              ],
                             ),
                           ),
                           DataCell(

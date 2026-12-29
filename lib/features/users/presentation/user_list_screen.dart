@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart';
 import 'package:kite_ui/kite_ui.dart';
 
 import '../../../core/auth/permissions.dart';
 import '../../../core/network/api_exception.dart';
+import '../../../core/utils/date_time_format.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../shared/widgets/states.dart';
 import '../data/user_dto.dart';
@@ -329,7 +329,9 @@ class _UserListScreenState extends ConsumerState<UserListScreen> {
                                       Clipboard.setData(
                                         ClipboardData(text: u.id),
                                       );
-                                      ScaffoldMessenger.of(context).showSnackBar(
+                                      ScaffoldMessenger.of(
+                                        context,
+                                      ).showSnackBar(
                                         const SnackBar(
                                           content: Text(
                                             'Đã sao chép UUID vào bộ nhớ tạm',
@@ -360,8 +362,7 @@ class _UserListScreenState extends ConsumerState<UserListScreen> {
                             ),
                             DataCell(
                               Text(
-                                DateFormat('yyyy-MM-dd HH:mm')
-                                    .format(u.createdAt),
+                                formatLocalDateTime(u.createdAt),
                                 style: t.muted.copyWith(fontSize: 12),
                               ),
                             ),
@@ -423,7 +424,9 @@ class _UserListScreenState extends ConsumerState<UserListScreen> {
                       u.isPlatformAdmin
                           ? l.adminUserRoleAdmin
                           : l.adminUserRoleUser,
-                      tone: u.isPlatformAdmin ? KiteTone.info : KiteTone.neutral,
+                      tone: u.isPlatformAdmin
+                          ? KiteTone.info
+                          : KiteTone.neutral,
                     ),
                     const SizedBox(width: KiteSpace.xs),
                     IconButton(
@@ -468,7 +471,7 @@ class _UserListScreenState extends ConsumerState<UserListScreen> {
                       style: t.muted.copyWith(fontSize: 12),
                     ),
                     Text(
-                      DateFormat('yyyy-MM-dd').format(u.createdAt),
+                      formatLocalDateTime(u.createdAt),
                       style: t.muted.copyWith(fontSize: 12),
                     ),
                   ],

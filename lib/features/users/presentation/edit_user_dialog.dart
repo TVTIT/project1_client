@@ -454,7 +454,7 @@ class _EditUserDialogState extends ConsumerState<EditUserDialog> {
                     ),
                   ],
                 ),
-                
+
                 const SizedBox(height: KiteSpace.md),
 
                 // Full Name input field (editable)

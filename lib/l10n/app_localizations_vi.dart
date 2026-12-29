@@ -10,6 +10,325 @@ class LVi extends L {
   LVi([String locale = 'vi']) : super(locale);
 
   @override
+  String get twinEditInvalidText => 'Văn bản chứa ký tự không hợp lệ.';
+
+  @override
+  String get twinEditFailed =>
+      'Không thể cập nhật metadata. Hãy kiểm tra quyền và dữ liệu nhập.';
+
+  @override
+  String get twinEditReconcileUnavailable =>
+      'Chưa thể xác minh cập nhật. Vẫn khóa gửi lại yêu cầu.';
+
+  @override
+  String get temporalRawRange =>
+      'Lịch sử thô chỉ hỗ trợ tối đa 10 giây. Hãy thu hẹp khoảng hoặc dùng tổng hợp.';
+
+  @override
+  String get temporalFailed =>
+      'Không thể tải lịch sử. Dữ liệu đã hiển thị có thể đã cũ.';
+
+  @override
+  String get temporalShowing => 'Đang hiển thị';
+
+  @override
+  String get temporalPresets => 'Khoảng mẫu:';
+
+  @override
+  String get navDigitalTwins => 'Bản sao số';
+
+  @override
+  String get twinInformation => 'Thông tin';
+
+  @override
+  String get twinState => 'Trạng thái';
+
+  @override
+  String get twinBackToList => 'Về danh sách bản sao số';
+
+  @override
+  String get twinNotFound =>
+      'Không tìm thấy thực thể hoặc không có quyền truy cập.';
+
+  @override
+  String get twinNoData => 'Không có dữ liệu';
+
+  @override
+  String get twinStale => 'Không thể làm mới. Dữ liệu hiển thị có thể đã cũ.';
+
+  @override
+  String get twinDescription => 'Mô tả';
+
+  @override
+  String get twinMeasurement => 'Giá trị đo mới nhất';
+
+  @override
+  String get twinUnit => 'Đơn vị';
+
+  @override
+  String get twinObservedAt => 'Thời điểm đo (UTC)';
+
+  @override
+  String get twinRelationships => 'Cảm biến';
+
+  @override
+  String get twinRelationshipCapacity =>
+      'Đã đạt giới hạn quan hệ (400 cảm biến).';
+
+  @override
+  String get twinReadOnly =>
+      'Trạng thái backend chỉ đọc. Không gửi lệnh tới thiết bị.';
+
+  @override
+  String get twinVersion => 'Phiên bản';
+
+  @override
+  String get twinReportedAt => 'Báo cáo gần nhất (UTC)';
+
+  @override
+  String get twinDesiredAt => 'Yêu cầu gần nhất (UTC)';
+
+  @override
+  String get twinTypeFilter => 'Loại thực thể';
+
+  @override
+  String get twinGatewayFilter => 'Gateway được gán';
+
+  @override
+  String get twinAll => 'Tất cả';
+
+  @override
+  String get twinName => 'Tên';
+
+  @override
+  String get twinType => 'Loại';
+
+  @override
+  String get twinModifiedAt => 'Cập nhật (UTC)';
+
+  @override
+  String get twinEmpty => 'Không có bản sao số được gán phù hợp với bộ lọc.';
+
+  @override
+  String get twinLoadMore => 'Tải trang tiếp theo';
+
+  @override
+  String get twinCapacity =>
+      'Đang hiển thị tối đa 1000 thực thể (20 trang). Hãy thu hẹp bộ lọc để xem tiếp.';
+
+  @override
+  String get twinLoadError =>
+      'Không tải được bản sao số. Hãy làm mới hoặc thử lại trang.';
+
+  @override
+  String get twinGatewayError => 'Không tải được Gateway được gán.';
+
+  @override
+  String get twinOpen => 'Mở bản sao số';
+
+  @override
+  String get twinHistory => 'Lịch sử';
+
+  @override
+  String get twinEditMetadata => 'Chỉnh sửa metadata';
+
+  @override
+  String get twinEditMetadataTitle => 'Chỉnh sửa metadata';
+
+  @override
+  String get twinEditMetadataNotice =>
+      'Metadata được cập nhật trong cơ sở dữ liệu máy chủ (thao tác này không thực thi lệnh trên phần cứng).';
+
+  @override
+  String get twinEditNameLabel => 'Tên';
+
+  @override
+  String get twinEditDescriptionLabel => 'Mô tả';
+
+  @override
+  String get twinEditClearDescription => 'Xóa mô tả (đặt về null)';
+
+  @override
+  String get twinEditNoChanges => 'Không có trường nào được thay đổi.';
+
+  @override
+  String get twinEditNameRequired => 'Tên không được để trống.';
+
+  @override
+  String get twinEditNameTooLong => 'Tên không được vượt quá 256 byte UTF-8.';
+
+  @override
+  String get twinEditDescriptionTooLong =>
+      'Mô tả không được vượt quá 512 byte UTF-8 (giới hạn parser HTTP máy chủ).';
+
+  @override
+  String get twinEditUnknownOutcomeNotice =>
+      'Yêu cầu cập nhật đã hết thời gian chờ hoặc máy chủ bận (503). Trạng thái chưa rõ ràng. Không tự động thử lại để tránh xung đột. Vui lòng đối soát lại metadata.';
+
+  @override
+  String get twinEditReconcileAction => 'Đối soát lại metadata';
+
+  @override
+  String get twinEditReconciling => 'Đang kiểm tra trạng thái máy chủ...';
+
+  @override
+  String get twinEditReconcileConfirmed =>
+      'Đối soát thành công: Metadata đã được cập nhật trên máy chủ.';
+
+  @override
+  String get twinEditReconcileMismatch =>
+      'Đối soát không khớp: Giá trị hiện tại trên máy chủ khác với thay đổi đã yêu cầu.';
+
+  @override
+  String get twinEditReconcileCannotVerify =>
+      'Không thể xác minh trạng thái do không có quyền đọc (404).';
+
+  @override
+  String get twinEditSuccess =>
+      'Metadata đã được cập nhật thành công trong cơ sở dữ liệu máy chủ.';
+
+  @override
+  String get actionEditMetadata => 'Sửa metadata';
+
+  @override
+  String get twinUrn => 'Mã định danh (URN)';
+
+  @override
+  String get twinGatewayId => 'Mã trạm (Gateway ID)';
+
+  @override
+  String get twinSensorId => 'Mã cảm biến (Sensor ID)';
+
+  @override
+  String get twinHostedBy => 'Trạm chủ quản';
+
+  @override
+  String twinLoadedCount(int count) {
+    return 'Đang hiển thị $count thực thể đã tải (không phải tổng số)';
+  }
+
+  @override
+  String get temporalHistoryTitle => 'Lịch sử đo đạc';
+
+  @override
+  String get temporalMode => 'Chế độ';
+
+  @override
+  String get temporalModeRaw => 'Đo thô (tối đa 10s)';
+
+  @override
+  String get temporalModeAggregated => 'Tổng hợp';
+
+  @override
+  String get temporalDuration => 'Chu kỳ';
+
+  @override
+  String get temporalAttribute => 'Thuộc tính';
+
+  @override
+  String get temporalAttrMeasurement => 'Giá trị đo đạc';
+
+  @override
+  String get temporalAttrSampleInterval => 'Chu kỳ lấy mẫu (µs)';
+
+  @override
+  String get temporalStartTime => 'Bắt đầu';
+
+  @override
+  String get temporalEndTime => 'Kết thúc';
+
+  @override
+  String get temporalPickDateTime => 'Chọn ngày và giờ';
+
+  @override
+  String get temporalApply => 'Áp dụng';
+
+  @override
+  String get temporalPreset10s => '10s (Thô)';
+
+  @override
+  String get temporalPreset15m => '15 phút';
+
+  @override
+  String get temporalPreset1h => '1 giờ';
+
+  @override
+  String get temporalPreset24h => '24 giờ';
+
+  @override
+  String get temporalPreset7d => '7 ngày';
+
+  @override
+  String get temporalPreset30d => '30 ngày';
+
+  @override
+  String get temporalStatsMin => 'Tối thiểu';
+
+  @override
+  String get temporalStatsMax => 'Tối đa';
+
+  @override
+  String get temporalStatsAvg => 'Trung bình có trọng số';
+
+  @override
+  String get temporalStatsRawAvg => 'Trung bình';
+
+  @override
+  String get temporalStatsCount => 'Tổng số mẫu';
+
+  @override
+  String get temporalNoData =>
+      'Không có dữ liệu đo đạc trong khoảng thời gian này.';
+
+  @override
+  String get temporalStaleWarning =>
+      'Không thể làm mới. Dữ liệu lịch sử đo đạc có thể đã cũ.';
+
+  @override
+  String get temporalInspectTable => 'Bảng kiểm tra dữ liệu chi tiết';
+
+  @override
+  String get temporalTimestamp => 'Thời gian';
+
+  @override
+  String get temporalValue => 'Giá trị';
+
+  @override
+  String get temporalSamples => 'Số mẫu';
+
+  @override
+  String get temporalMaxPoints => 'Số điểm tối đa';
+
+  @override
+  String get temporalGuidanceRawLimit =>
+      'Số lượng điểm đo thô vượt quá giới hạn tối đa. Vui lòng thu hẹp khoảng thời gian hoặc chọn chế độ tổng hợp.';
+
+  @override
+  String get temporalGuidanceResolution =>
+      'Độ phân giải quá mịn cho khoảng thời gian này. Vui lòng chọn chu kỳ tổng hợp lớn hơn.';
+
+  @override
+  String get temporalGuidanceRange =>
+      'Khoảng thời gian truy vấn vượt quá giới hạn tối đa 31 ngày (744 giờ).';
+
+  @override
+  String get temporalGuidanceInvalidDate =>
+      'Ngày tháng hoặc định dạng không hợp lệ. Vui lòng kiểm tra lại ngày và giờ.';
+
+  @override
+  String get gatewayTabTelemetryHistory => 'Lịch sử đo đạc';
+
+  @override
+  String get gatewayTabSensors => 'Danh sách Cảm biến';
+
+  @override
+  String get gatewaySelectSensor => 'Cảm biến:';
+
+  @override
+  String get gatewayNoSensorsForHistory =>
+      'Chưa có cảm biến nào để xem lịch sử đo đạc.';
+
+  @override
   String get appName => 'SANSLAB IoT Server';
 
   @override
@@ -752,4 +1071,307 @@ class LVi extends L {
   @override
   String get adminTransferOwnerMultipleOwners =>
       'Tìm thấy nhiều hơn một chủ sở hữu trên trạm này. Dữ liệu không đồng nhất, không thể chuyển giao.';
+
+  @override
+  String get commandHistory => 'Lịch sử lệnh';
+
+  @override
+  String get commandEmpty => 'Chưa có lệnh nào.';
+
+  @override
+  String get commandLoadError => 'Không thể tải lịch sử lệnh.';
+
+  @override
+  String get commandLoadMore => 'Tải thêm';
+
+  @override
+  String get commandCapacity => 'Đã đạt giới hạn hiển thị.';
+
+  @override
+  String get commandPending => 'Đã tiếp nhận';
+
+  @override
+  String get commandPublished => 'Broker đã nhận';
+
+  @override
+  String get commandAcknowledged => 'Đã ghi nhận';
+
+  @override
+  String get commandSucceeded => 'Đã áp dụng';
+
+  @override
+  String get commandFailed => 'Thất bại';
+
+  @override
+  String get commandTimeout => 'Hết hạn';
+
+  @override
+  String get commandCancelled => 'Đã hủy';
+
+  @override
+  String get commandUnknown => 'Chưa xác định';
+
+  @override
+  String get samplingTitle => 'Cấu hình lấy mẫu';
+
+  @override
+  String get samplingDesired => 'Mong muốn';
+
+  @override
+  String get samplingConfirmed => 'Thiết bị xác nhận';
+
+  @override
+  String get samplingUnconfirmed => 'Chưa được xác nhận';
+
+  @override
+  String get samplingUnavailable => 'Chưa có cấu hình';
+
+  @override
+  String get commandViewDetail => 'Xem chi tiết';
+
+  @override
+  String get commandDetail => 'Chi tiết lệnh';
+
+  @override
+  String get commandExpires => 'Hết hạn';
+
+  @override
+  String get commandClose => 'Đóng';
+
+  @override
+  String get samplingChangeButton => 'Đổi tần số';
+
+  @override
+  String get samplingChangeTitle => 'Đổi tần số lấy mẫu';
+
+  @override
+  String get samplingTargetSensor => 'Cảm biến đích';
+
+  @override
+  String get samplingCurrentDesired => 'Tần số mong muốn hiện tại';
+
+  @override
+  String get samplingInputLabel => 'Tần số lấy mẫu (Hz)';
+
+  @override
+  String get samplingInputHint => 'Ví dụ: 1,5 (0 < Hz ≤ 100)';
+
+  @override
+  String get samplingInputInvalid =>
+      'Tần số không hợp lệ (cần 0 < Hz ≤ 100 và khoảng mẫu từ 10.000 µs đến 2^53 µs).';
+
+  @override
+  String get samplingEffectivePreview => 'Tần số hiệu dụng dự kiến';
+
+  @override
+  String get samplingEffectNotice =>
+      'Thao tác chỉ cập nhật cấu hình mong muốn; thiết bị sẽ áp dụng bất đồng bộ khi nhận lệnh.';
+
+  @override
+  String get samplingConfirmSubmit => 'Xác nhận đổi tần số';
+
+  @override
+  String get samplingSubmitting => 'Đang gửi...';
+
+  @override
+  String get samplingAccepted => 'Đã tiếp nhận lệnh đổi tần số.';
+
+  @override
+  String get samplingUnchanged => 'Cấu hình đã khớp, không tạo lệnh mới.';
+
+  @override
+  String get samplingActiveCommandBlocked =>
+      'Đang có lệnh xử lý trên cảm biến này. Vui lòng chờ kết thúc trước khi gửi cấu hình mới.';
+
+  @override
+  String get samplingUncertainTitle => 'Chưa xác định kết quả gửi';
+
+  @override
+  String get samplingUncertainDescription =>
+      'Không nhận được xác nhận rõ ràng từ máy chủ. Hãy kiểm tra lại trạng thái/lệnh trước khi gửi lại đúng yêu cầu cũ.';
+
+  @override
+  String get samplingRecheckState => 'Kiểm tra lại trạng thái & lệnh';
+
+  @override
+  String get samplingRetryExact => 'Gửi lại đúng yêu cầu cũ';
+
+  @override
+  String get samplingDiscardUncertain => 'Bỏ qua yêu cầu cũ';
+
+  @override
+  String get samplingVersionConflict =>
+      'Phiên bản cấu hình đã thay đổi trên máy chủ. Đã tải lại trạng thái mới nhất, vui lòng kiểm tra và xác nhận lại.';
+
+  @override
+  String get samplingCommandInProgress =>
+      'Đang có lệnh khác hoạt động trên cảm biến này. Đã tải lại danh sách lệnh.';
+
+  @override
+  String get samplingIdempotencyConflict =>
+      'Xung đột khóa idempotency. Không thể gửi lại yêu cầu này; vui lòng tải lại trạng thái.';
+
+  @override
+  String get samplingVersionOverflow =>
+      'Phiên bản cấu hình đã đạt giới hạn tối đa, không thể ghi thêm.';
+
+  @override
+  String get samplingSubmitError => 'Không thể gửi cấu hình lấy mẫu.';
+
+  @override
+  String get commandCancelButton => 'Hủy lệnh';
+
+  @override
+  String get commandCancelConfirmTitle => 'Xác nhận hủy lệnh';
+
+  @override
+  String get commandCancelConfirmBody =>
+      'Hủy trước khi gửi; cấu hình mong muốn vẫn được giữ.';
+
+  @override
+  String get commandCancelConfirmAction => 'Xác nhận hủy';
+
+  @override
+  String get commandCancelling => 'Đang hủy...';
+
+  @override
+  String get commandCancelSuccess => 'Đã hủy lệnh thành công.';
+
+  @override
+  String get commandNotCancellable =>
+      'Lệnh không thể hủy (đã cấp quyền gửi, đã kết thúc hoặc lịch sử không xác định).';
+
+  @override
+  String get commandCancelError =>
+      'Không thể hủy lệnh. Vui lòng tải lại chi tiết trước khi thử lại.';
+
+  @override
+  String get commandAttempts => 'Số lượt cấp quyền gửi';
+
+  @override
+  String get commandUnknownHistory => 'Không rõ lịch sử';
+
+  @override
+  String get commandOrigin => 'Nguồn lệnh';
+
+  @override
+  String get commandOriginClient => 'Người dùng (Client)';
+
+  @override
+  String get commandOriginReconciliation => 'Đối soát tự động';
+
+  @override
+  String get commandRootId => 'Lệnh gốc (Root)';
+
+  @override
+  String get commandParentId => 'Lệnh cha (Parent)';
+
+  @override
+  String get commandStopReason => 'Lý do dừng retry';
+
+  @override
+  String get commandCancelledAt => 'Thời điểm hủy';
+
+  @override
+  String get commandAcknowledgedAt => 'Thời điểm thiết bị ghi nhận';
+
+  @override
+  String get commandCurrentReconciliation => 'Đối soát hiện tại của cảm biến';
+
+  @override
+  String get twinLive => 'Trực tiếp';
+
+  @override
+  String get realtimeConnecting => 'Đang kết nối';
+
+  @override
+  String get realtimeSubscribing => 'Đang đăng ký';
+
+  @override
+  String get realtimeSyncing => 'Đang đồng bộ';
+
+  @override
+  String get realtimeLive => 'Trực tiếp';
+
+  @override
+  String get realtimeWaitingForSamples => 'Chờ mẫu';
+
+  @override
+  String get realtimeInterrupted => 'Kết nối gián đoạn';
+
+  @override
+  String get realtimeUnavailable => 'Không khả dụng';
+
+  @override
+  String get realtimeUnauthorized => 'Không có quyền';
+
+  @override
+  String get realtimeReconnect => 'Kết nối lại';
+
+  @override
+  String get realtimeLatestValue => 'Giá trị gần nhất';
+
+  @override
+  String get realtimeObservedAt => 'Thời điểm đo';
+
+  @override
+  String get realtimeUnit => 'Đơn vị';
+
+  @override
+  String get realtimeGapNotice =>
+      'Có thể có khoảng trống dữ liệu trong cửa sổ trượt 30 giây. Vui lòng kiểm tra tab Lịch sử để xem đầy đủ.';
+
+  @override
+  String get realtimeStaleNotice =>
+      'Đang hiển thị dữ liệu cũ trước khi kết nối gián đoạn.';
+
+  @override
+  String get realtimeOpenHistory => 'Mở tab Lịch sử';
+
+  @override
+  String get videoLibraryTitle => 'Video đã lưu';
+
+  @override
+  String get videoBackToGateway => 'Quay lại Gateway';
+
+  @override
+  String get videoEmpty => 'Chưa có video nào sẵn sàng.';
+
+  @override
+  String get videoLoadError => 'Không thể tải danh sách video.';
+
+  @override
+  String get videoUnavailable =>
+      'Tính năng phát video đã lưu hiện không khả dụng.';
+
+  @override
+  String get videoLoadMore => 'Tải thêm clip';
+
+  @override
+  String get videoSelectPrompt =>
+      'Chọn một clip từ danh sách bên cạnh để phát.';
+
+  @override
+  String get videoPlayButton => 'Phát video';
+
+  @override
+  String get videoPauseButton => 'Tạm dừng';
+
+  @override
+  String get videoCapturedAt => 'Thời gian ghi';
+
+  @override
+  String get videoReadyAt => 'Sẵn sàng lúc';
+
+  @override
+  String get videoSizeBytes => 'Kích thước';
+
+  @override
+  String get videoGrantError => 'Lỗi cấp quyền phát video.';
+
+  @override
+  String get videoPlaybackError => 'Không thể tải hoặc phát video.';
+
+  @override
+  String get videoLoadingMetadata => 'Đang tải thông tin video...';
 }

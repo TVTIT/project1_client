@@ -12,7 +12,7 @@ import '../widgets/app_brand.dart';
 
 /// The persistent shell.
 ///
-/// Desktop gets a sidebar; mobile gets a bottom bar and a drawer.
+/// Desktop gets a sidebar; mobile gets a drawer.
 class AppShell extends ConsumerWidget {
   const AppShell({super.key, required this.location, required this.child});
 
@@ -56,7 +56,7 @@ class AppShell extends ConsumerWidget {
     return Scaffold(
       backgroundColor: c.background,
       drawer: mobile ? Drawer(child: _SidebarBody(location: location)) : null,
-      bottomNavigationBar: mobile ? _BottomBar(location: location) : null,
+      //bottomNavigationBar: mobile ? _BottomBar(location: location) : null,
       body: SafeArea(
         child: Row(
           children: [
@@ -413,37 +413,37 @@ class _AccountMenu extends ConsumerWidget {
   }
 }
 
-class _BottomBar extends ConsumerWidget {
-  const _BottomBar({required this.location});
-  final String location;
+// class _BottomBar extends ConsumerWidget {
+//   const _BottomBar({required this.location});
+//   final String location;
 
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final c = KiteColors.of(context);
-    final l = L.of(context);
-    final isPlatformAdmin = ref.watch(isPlatformAdminProvider);
-    final items = [
-      for (final n in kNav)
-        if (!n.adminOnly || isPlatformAdmin) n,
-    ];
-    var index = items.indexWhere(
-      (n) =>
-          n.path == location ||
-          (n.path != '/' && location.startsWith('${n.path}/')),
-    );
-    if (index < 0) index = 0;
+//   @override
+//   Widget build(BuildContext context, WidgetRef ref) {
+//     final c = KiteColors.of(context);
+//     final l = L.of(context);
+//     final isPlatformAdmin = ref.watch(isPlatformAdminProvider);
+//     final items = [
+//       for (final n in kNav)
+//         if (!n.adminOnly || isPlatformAdmin) n,
+//     ];
+//     var index = items.indexWhere(
+//       (n) =>
+//           n.path == location ||
+//           (n.path != '/' && location.startsWith('${n.path}/')),
+//     );
+//     if (index < 0) index = 0;
 
-    return NavigationBar(
-      backgroundColor: c.card,
-      selectedIndex: index,
-      onDestinationSelected: (i) => context.go(items[i].path),
-      destinations: [
-        for (final n in items)
-          NavigationDestination(
-            icon: Icon(n.icon, size: 20),
-            label: n.labelOf(l),
-          ),
-      ],
-    );
-  }
-}
+//     return NavigationBar(
+//       backgroundColor: c.card,
+//       selectedIndex: index,
+//       onDestinationSelected: (i) => context.go(items[i].path),
+//       destinations: [
+//         for (final n in items)
+//           NavigationDestination(
+//             icon: Icon(n.icon, size: 20),
+//             label: n.labelOf(l),
+//           ),
+//       ],
+//     );
+//   }
+// }

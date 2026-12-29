@@ -14,13 +14,20 @@ class AppConfig {
     required this.supabaseAnonKey,
     required this.environment,
     this.backendWsUrl,
+    this.sensorControlEnabled = false,
+    this.commandCancelEnabled = false,
+    this.videoPlaybackOrigin,
   });
   final String backendApiBaseUrl;
   final String supabaseUrl;
   final String supabaseAnonKey;
   final Environment environment;
   final String? backendWsUrl;
+  final bool sensorControlEnabled;
+  final bool commandCancelEnabled;
+  final String? videoPlaybackOrigin;
   static AppConfig? _current;
+  static AppConfig? get currentOrNull => _current;
   static AppConfig get current =>
       _current ?? (throw StateError('Configuration not initialized.'));
   @visibleForTesting
@@ -34,6 +41,12 @@ class AppConfig {
       supabaseAnonKey: env['SUPABASE_ANON_KEY']!,
       environment: Environment.values.byName(env['ENVIRONMENT']!),
       backendWsUrl: env['BACKEND_WS_URL'],
+      sensorControlEnabled: env['CLIENT_SENSOR_CONTROL_ENABLED'] == 'true',
+      commandCancelEnabled: env['CLIENT_COMMAND_CANCEL_ENABLED'] == 'true',
+      videoPlaybackOrigin:
+          env['CLIENT_VIDEO_PLAYBACK_ORIGIN']?.isNotEmpty == true
+          ? env['CLIENT_VIDEO_PLAYBACK_ORIGIN']
+          : null,
     );
   }
 

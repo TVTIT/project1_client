@@ -97,6 +97,594 @@ abstract class L {
     Locale('vi'),
   ];
 
+  /// No description provided for @twinEditInvalidText.
+  ///
+  /// In en, this message translates to:
+  /// **'Text contains an invalid character.'**
+  String get twinEditInvalidText;
+
+  /// No description provided for @twinEditFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to update metadata. Check your permissions and input.'**
+  String get twinEditFailed;
+
+  /// No description provided for @twinEditReconcileUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot verify this update. Resubmission remains blocked.'**
+  String get twinEditReconcileUnavailable;
+
+  /// No description provided for @temporalRawRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Raw history is limited to 10 seconds. Narrow the range or use aggregation.'**
+  String get temporalRawRange;
+
+  /// No description provided for @temporalFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load history. Previously displayed data may be stale.'**
+  String get temporalFailed;
+
+  /// No description provided for @temporalShowing.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing'**
+  String get temporalShowing;
+
+  /// No description provided for @temporalPresets.
+  ///
+  /// In en, this message translates to:
+  /// **'Presets:'**
+  String get temporalPresets;
+
+  /// No description provided for @navDigitalTwins.
+  ///
+  /// In en, this message translates to:
+  /// **'Digital Twins'**
+  String get navDigitalTwins;
+
+  /// No description provided for @twinInformation.
+  ///
+  /// In en, this message translates to:
+  /// **'Information'**
+  String get twinInformation;
+
+  /// No description provided for @twinState.
+  ///
+  /// In en, this message translates to:
+  /// **'State'**
+  String get twinState;
+
+  /// No description provided for @twinBackToList.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Digital Twins'**
+  String get twinBackToList;
+
+  /// No description provided for @twinNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Entity not found or access unavailable.'**
+  String get twinNotFound;
+
+  /// No description provided for @twinNoData.
+  ///
+  /// In en, this message translates to:
+  /// **'No data'**
+  String get twinNoData;
+
+  /// No description provided for @twinStale.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to refresh. Displayed data may be stale.'**
+  String get twinStale;
+
+  /// No description provided for @twinDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get twinDescription;
+
+  /// No description provided for @twinMeasurement.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest measurement'**
+  String get twinMeasurement;
+
+  /// No description provided for @twinUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit'**
+  String get twinUnit;
+
+  /// No description provided for @twinObservedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Observed (UTC)'**
+  String get twinObservedAt;
+
+  /// No description provided for @twinRelationships.
+  ///
+  /// In en, this message translates to:
+  /// **'Sensors'**
+  String get twinRelationships;
+
+  /// No description provided for @twinRelationshipCapacity.
+  ///
+  /// In en, this message translates to:
+  /// **'Relationship limit reached (400 Sensors).'**
+  String get twinRelationshipCapacity;
+
+  /// No description provided for @twinReadOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Read-only backend state. No device commands are sent.'**
+  String get twinReadOnly;
+
+  /// No description provided for @twinVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Version'**
+  String get twinVersion;
+
+  /// No description provided for @twinReportedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Last reported (UTC)'**
+  String get twinReportedAt;
+
+  /// No description provided for @twinDesiredAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Last desired (UTC)'**
+  String get twinDesiredAt;
+
+  /// No description provided for @twinTypeFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Entity type'**
+  String get twinTypeFilter;
+
+  /// No description provided for @twinGatewayFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Assigned Gateway'**
+  String get twinGatewayFilter;
+
+  /// No description provided for @twinAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get twinAll;
+
+  /// No description provided for @twinName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get twinName;
+
+  /// No description provided for @twinType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get twinType;
+
+  /// No description provided for @twinModifiedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Modified (UTC)'**
+  String get twinModifiedAt;
+
+  /// No description provided for @twinEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No assigned Digital Twins match these filters.'**
+  String get twinEmpty;
+
+  /// No description provided for @twinLoadMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Load next page'**
+  String get twinLoadMore;
+
+  /// No description provided for @twinCapacity.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing up to 1000 entities (20 pages). Narrow the filters to continue.'**
+  String get twinCapacity;
+
+  /// No description provided for @twinLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load Digital Twins. Refresh or retry the page.'**
+  String get twinLoadError;
+
+  /// No description provided for @twinGatewayError.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load assigned Gateways.'**
+  String get twinGatewayError;
+
+  /// No description provided for @twinOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Digital Twin'**
+  String get twinOpen;
+
+  /// No description provided for @twinHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get twinHistory;
+
+  /// No description provided for @twinEditMetadata.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit metadata'**
+  String get twinEditMetadata;
+
+  /// No description provided for @twinEditMetadataTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit metadata'**
+  String get twinEditMetadataTitle;
+
+  /// No description provided for @twinEditMetadataNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Metadata is updated in the server database (this does not execute commands on hardware devices).'**
+  String get twinEditMetadataNotice;
+
+  /// No description provided for @twinEditNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get twinEditNameLabel;
+
+  /// No description provided for @twinEditDescriptionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get twinEditDescriptionLabel;
+
+  /// No description provided for @twinEditClearDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear description (set to null)'**
+  String get twinEditClearDescription;
+
+  /// No description provided for @twinEditNoChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'No fields have been changed.'**
+  String get twinEditNoChanges;
+
+  /// No description provided for @twinEditNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Name is required and cannot be blank.'**
+  String get twinEditNameRequired;
+
+  /// No description provided for @twinEditNameTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Name must not exceed 256 UTF-8 bytes.'**
+  String get twinEditNameTooLong;
+
+  /// No description provided for @twinEditDescriptionTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Description must not exceed 512 UTF-8 bytes (server HTTP parser limit).'**
+  String get twinEditDescriptionTooLong;
+
+  /// No description provided for @twinEditUnknownOutcomeNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Update request timed out or server unavailable (503). Outcome is unknown. Automatic resubmit is blocked to avoid conflicts. Please reconcile metadata.'**
+  String get twinEditUnknownOutcomeNotice;
+
+  /// No description provided for @twinEditReconcileAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Reconcile metadata'**
+  String get twinEditReconcileAction;
+
+  /// No description provided for @twinEditReconciling.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking server status...'**
+  String get twinEditReconciling;
+
+  /// No description provided for @twinEditReconcileConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Reconciliation confirmed: Metadata was successfully updated on server.'**
+  String get twinEditReconcileConfirmed;
+
+  /// No description provided for @twinEditReconcileMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Reconciliation mismatch: Current server values differ from requested changes.'**
+  String get twinEditReconcileMismatch;
+
+  /// No description provided for @twinEditReconcileCannotVerify.
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot verify status because read access is not available (404).'**
+  String get twinEditReconcileCannotVerify;
+
+  /// No description provided for @twinEditSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Metadata updated successfully in server database.'**
+  String get twinEditSuccess;
+
+  /// No description provided for @actionEditMetadata.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit metadata'**
+  String get actionEditMetadata;
+
+  /// No description provided for @twinUrn.
+  ///
+  /// In en, this message translates to:
+  /// **'URN'**
+  String get twinUrn;
+
+  /// No description provided for @twinGatewayId.
+  ///
+  /// In en, this message translates to:
+  /// **'Gateway ID'**
+  String get twinGatewayId;
+
+  /// No description provided for @twinSensorId.
+  ///
+  /// In en, this message translates to:
+  /// **'Sensor ID'**
+  String get twinSensorId;
+
+  /// No description provided for @twinHostedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Hosted by Gateway'**
+  String get twinHostedBy;
+
+  /// No description provided for @twinLoadedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing {count} loaded entities (not total)'**
+  String twinLoadedCount(int count);
+
+  /// No description provided for @temporalHistoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Telemetry History'**
+  String get temporalHistoryTitle;
+
+  /// No description provided for @temporalMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Mode'**
+  String get temporalMode;
+
+  /// No description provided for @temporalModeRaw.
+  ///
+  /// In en, this message translates to:
+  /// **'Raw (max 10s)'**
+  String get temporalModeRaw;
+
+  /// No description provided for @temporalModeAggregated.
+  ///
+  /// In en, this message translates to:
+  /// **'Aggregated'**
+  String get temporalModeAggregated;
+
+  /// No description provided for @temporalDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Duration'**
+  String get temporalDuration;
+
+  /// No description provided for @temporalAttribute.
+  ///
+  /// In en, this message translates to:
+  /// **'Attribute'**
+  String get temporalAttribute;
+
+  /// No description provided for @temporalAttrMeasurement.
+  ///
+  /// In en, this message translates to:
+  /// **'Measurement'**
+  String get temporalAttrMeasurement;
+
+  /// No description provided for @temporalAttrSampleInterval.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample Interval (µs)'**
+  String get temporalAttrSampleInterval;
+
+  /// No description provided for @temporalStartTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get temporalStartTime;
+
+  /// No description provided for @temporalEndTime.
+  ///
+  /// In en, this message translates to:
+  /// **'End'**
+  String get temporalEndTime;
+
+  /// No description provided for @temporalPickDateTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick date and time'**
+  String get temporalPickDateTime;
+
+  /// No description provided for @temporalApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get temporalApply;
+
+  /// No description provided for @temporalPreset10s.
+  ///
+  /// In en, this message translates to:
+  /// **'10s (Raw)'**
+  String get temporalPreset10s;
+
+  /// No description provided for @temporalPreset15m.
+  ///
+  /// In en, this message translates to:
+  /// **'15m'**
+  String get temporalPreset15m;
+
+  /// No description provided for @temporalPreset1h.
+  ///
+  /// In en, this message translates to:
+  /// **'1h'**
+  String get temporalPreset1h;
+
+  /// No description provided for @temporalPreset24h.
+  ///
+  /// In en, this message translates to:
+  /// **'24h'**
+  String get temporalPreset24h;
+
+  /// No description provided for @temporalPreset7d.
+  ///
+  /// In en, this message translates to:
+  /// **'7d'**
+  String get temporalPreset7d;
+
+  /// No description provided for @temporalPreset30d.
+  ///
+  /// In en, this message translates to:
+  /// **'30d'**
+  String get temporalPreset30d;
+
+  /// No description provided for @temporalStatsMin.
+  ///
+  /// In en, this message translates to:
+  /// **'Min'**
+  String get temporalStatsMin;
+
+  /// No description provided for @temporalStatsMax.
+  ///
+  /// In en, this message translates to:
+  /// **'Max'**
+  String get temporalStatsMax;
+
+  /// No description provided for @temporalStatsAvg.
+  ///
+  /// In en, this message translates to:
+  /// **'Weighted Mean'**
+  String get temporalStatsAvg;
+
+  /// No description provided for @temporalStatsRawAvg.
+  ///
+  /// In en, this message translates to:
+  /// **'Average'**
+  String get temporalStatsRawAvg;
+
+  /// No description provided for @temporalStatsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Samples'**
+  String get temporalStatsCount;
+
+  /// No description provided for @temporalNoData.
+  ///
+  /// In en, this message translates to:
+  /// **'No temporal telemetry data for this time range.'**
+  String get temporalNoData;
+
+  /// No description provided for @temporalStaleWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to refresh. Displayed temporal history may be stale.'**
+  String get temporalStaleWarning;
+
+  /// No description provided for @temporalInspectTable.
+  ///
+  /// In en, this message translates to:
+  /// **'Detailed Data Inspection'**
+  String get temporalInspectTable;
+
+  /// No description provided for @temporalTimestamp.
+  ///
+  /// In en, this message translates to:
+  /// **'Timestamp'**
+  String get temporalTimestamp;
+
+  /// No description provided for @temporalValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Value'**
+  String get temporalValue;
+
+  /// No description provided for @temporalSamples.
+  ///
+  /// In en, this message translates to:
+  /// **'Samples'**
+  String get temporalSamples;
+
+  /// No description provided for @temporalMaxPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'Max Points'**
+  String get temporalMaxPoints;
+
+  /// No description provided for @temporalGuidanceRawLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Raw telemetry points exceeded capacity. Please narrow the time range or select aggregated mode.'**
+  String get temporalGuidanceRawLimit;
+
+  /// No description provided for @temporalGuidanceResolution.
+  ///
+  /// In en, this message translates to:
+  /// **'Resolution is too fine for this range. Please select a coarser aggregation duration.'**
+  String get temporalGuidanceResolution;
+
+  /// No description provided for @temporalGuidanceRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Query range exceeds maximum limit of 31 days (744 hours).'**
+  String get temporalGuidanceRange;
+
+  /// No description provided for @temporalGuidanceInvalidDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid calendar date or format. Please verify year, month, and day.'**
+  String get temporalGuidanceInvalidDate;
+
+  /// No description provided for @gatewayTabTelemetryHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Telemetry history'**
+  String get gatewayTabTelemetryHistory;
+
+  /// No description provided for @gatewayTabSensors.
+  ///
+  /// In en, this message translates to:
+  /// **'Sensor catalog'**
+  String get gatewayTabSensors;
+
+  /// No description provided for @gatewaySelectSensor.
+  ///
+  /// In en, this message translates to:
+  /// **'Sensor:'**
+  String get gatewaySelectSensor;
+
+  /// No description provided for @gatewayNoSensorsForHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'No sensors available to display telemetry history.'**
+  String get gatewayNoSensorsForHistory;
+
   /// No description provided for @appName.
   ///
   /// In en, this message translates to:
@@ -1434,6 +2022,582 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Multiple owners found on this gateway. Inconsistent state, transfer is blocked.'**
   String get adminTransferOwnerMultipleOwners;
+
+  /// No description provided for @commandHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Command history'**
+  String get commandHistory;
+
+  /// No description provided for @commandEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No commands yet.'**
+  String get commandEmpty;
+
+  /// No description provided for @commandLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load command history.'**
+  String get commandLoadError;
+
+  /// No description provided for @commandLoadMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Load more'**
+  String get commandLoadMore;
+
+  /// No description provided for @commandCapacity.
+  ///
+  /// In en, this message translates to:
+  /// **'Display limit reached.'**
+  String get commandCapacity;
+
+  /// No description provided for @commandPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted'**
+  String get commandPending;
+
+  /// No description provided for @commandPublished.
+  ///
+  /// In en, this message translates to:
+  /// **'Received by broker'**
+  String get commandPublished;
+
+  /// No description provided for @commandAcknowledged.
+  ///
+  /// In en, this message translates to:
+  /// **'Acknowledged'**
+  String get commandAcknowledged;
+
+  /// No description provided for @commandSucceeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Applied'**
+  String get commandSucceeded;
+
+  /// No description provided for @commandFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed'**
+  String get commandFailed;
+
+  /// No description provided for @commandTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'Timed out'**
+  String get commandTimeout;
+
+  /// No description provided for @commandCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get commandCancelled;
+
+  /// No description provided for @commandUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown'**
+  String get commandUnknown;
+
+  /// No description provided for @samplingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sampling configuration'**
+  String get samplingTitle;
+
+  /// No description provided for @samplingDesired.
+  ///
+  /// In en, this message translates to:
+  /// **'Desired'**
+  String get samplingDesired;
+
+  /// No description provided for @samplingConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Device confirmed'**
+  String get samplingConfirmed;
+
+  /// No description provided for @samplingUnconfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet confirmed'**
+  String get samplingUnconfirmed;
+
+  /// No description provided for @samplingUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No configuration'**
+  String get samplingUnavailable;
+
+  /// No description provided for @commandViewDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'View details'**
+  String get commandViewDetail;
+
+  /// No description provided for @commandDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Command details'**
+  String get commandDetail;
+
+  /// No description provided for @commandExpires.
+  ///
+  /// In en, this message translates to:
+  /// **'Expires'**
+  String get commandExpires;
+
+  /// No description provided for @commandClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get commandClose;
+
+  /// No description provided for @samplingChangeButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Change frequency'**
+  String get samplingChangeButton;
+
+  /// No description provided for @samplingChangeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Change sampling frequency'**
+  String get samplingChangeTitle;
+
+  /// No description provided for @samplingTargetSensor.
+  ///
+  /// In en, this message translates to:
+  /// **'Target sensor'**
+  String get samplingTargetSensor;
+
+  /// No description provided for @samplingCurrentDesired.
+  ///
+  /// In en, this message translates to:
+  /// **'Current desired frequency'**
+  String get samplingCurrentDesired;
+
+  /// No description provided for @samplingInputLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sampling frequency (Hz)'**
+  String get samplingInputLabel;
+
+  /// No description provided for @samplingInputHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. 1.5 (0 < Hz <= 100)'**
+  String get samplingInputHint;
+
+  /// No description provided for @samplingInputInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid frequency (must be 0 < Hz <= 100 with interval in [10,000, 2^53] us).'**
+  String get samplingInputInvalid;
+
+  /// No description provided for @samplingEffectivePreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected effective frequency'**
+  String get samplingEffectivePreview;
+
+  /// No description provided for @samplingEffectNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'This updates desired configuration only; the device applies it asynchronously upon receiving the command.'**
+  String get samplingEffectNotice;
+
+  /// No description provided for @samplingConfirmSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm frequency change'**
+  String get samplingConfirmSubmit;
+
+  /// No description provided for @samplingSubmitting.
+  ///
+  /// In en, this message translates to:
+  /// **'Submitting...'**
+  String get samplingSubmitting;
+
+  /// No description provided for @samplingAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Sampling change command accepted.'**
+  String get samplingAccepted;
+
+  /// No description provided for @samplingUnchanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Configuration already matches; no new command created.'**
+  String get samplingUnchanged;
+
+  /// No description provided for @samplingActiveCommandBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'An active command is already in progress for this sensor. Wait for it to finish before submitting a new one.'**
+  String get samplingActiveCommandBlocked;
+
+  /// No description provided for @samplingUncertainTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Submission outcome uncertain'**
+  String get samplingUncertainTitle;
+
+  /// No description provided for @samplingUncertainDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Did not receive a definitive response from the server. Check state and commands before retrying the exact same request.'**
+  String get samplingUncertainDescription;
+
+  /// No description provided for @samplingRecheckState.
+  ///
+  /// In en, this message translates to:
+  /// **'Recheck state & commands'**
+  String get samplingRecheckState;
+
+  /// No description provided for @samplingRetryExact.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry exact request'**
+  String get samplingRetryExact;
+
+  /// No description provided for @samplingDiscardUncertain.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard pending intent'**
+  String get samplingDiscardUncertain;
+
+  /// No description provided for @samplingVersionConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'Configuration version changed on server. Reloaded latest state; please review and confirm again.'**
+  String get samplingVersionConflict;
+
+  /// No description provided for @samplingCommandInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Another command is already active on this sensor. Reloaded command list.'**
+  String get samplingCommandInProgress;
+
+  /// No description provided for @samplingIdempotencyConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'Idempotency key conflict. Cannot retry this request; please reload state.'**
+  String get samplingIdempotencyConflict;
+
+  /// No description provided for @samplingVersionOverflow.
+  ///
+  /// In en, this message translates to:
+  /// **'Configuration version reached maximum limit; cannot write further.'**
+  String get samplingVersionOverflow;
+
+  /// No description provided for @samplingSubmitError.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to submit sampling configuration.'**
+  String get samplingSubmitError;
+
+  /// No description provided for @commandCancelButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel command'**
+  String get commandCancelButton;
+
+  /// No description provided for @commandCancelConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm command cancellation'**
+  String get commandCancelConfirmTitle;
+
+  /// No description provided for @commandCancelConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel before dispatch; desired configuration is retained.'**
+  String get commandCancelConfirmBody;
+
+  /// No description provided for @commandCancelConfirmAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm cancel'**
+  String get commandCancelConfirmAction;
+
+  /// No description provided for @commandCancelling.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelling...'**
+  String get commandCancelling;
+
+  /// No description provided for @commandCancelSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Command cancelled successfully.'**
+  String get commandCancelSuccess;
+
+  /// No description provided for @commandNotCancellable.
+  ///
+  /// In en, this message translates to:
+  /// **'Command cannot be cancelled (already reserved for dispatch, terminal, or unknown history).'**
+  String get commandNotCancellable;
+
+  /// No description provided for @commandCancelError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not cancel command. Reload command details before retrying.'**
+  String get commandCancelError;
+
+  /// No description provided for @commandAttempts.
+  ///
+  /// In en, this message translates to:
+  /// **'Dispatch attempts'**
+  String get commandAttempts;
+
+  /// No description provided for @commandUnknownHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown history'**
+  String get commandUnknownHistory;
+
+  /// No description provided for @commandOrigin.
+  ///
+  /// In en, this message translates to:
+  /// **'Command origin'**
+  String get commandOrigin;
+
+  /// No description provided for @commandOriginClient.
+  ///
+  /// In en, this message translates to:
+  /// **'Client'**
+  String get commandOriginClient;
+
+  /// No description provided for @commandOriginReconciliation.
+  ///
+  /// In en, this message translates to:
+  /// **'Reconciliation'**
+  String get commandOriginReconciliation;
+
+  /// No description provided for @commandRootId.
+  ///
+  /// In en, this message translates to:
+  /// **'Root command'**
+  String get commandRootId;
+
+  /// No description provided for @commandParentId.
+  ///
+  /// In en, this message translates to:
+  /// **'Parent command'**
+  String get commandParentId;
+
+  /// No description provided for @commandStopReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry stop reason'**
+  String get commandStopReason;
+
+  /// No description provided for @commandCancelledAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled at'**
+  String get commandCancelledAt;
+
+  /// No description provided for @commandAcknowledgedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Acknowledged at'**
+  String get commandAcknowledgedAt;
+
+  /// No description provided for @commandCurrentReconciliation.
+  ///
+  /// In en, this message translates to:
+  /// **'Current sensor reconciliation'**
+  String get commandCurrentReconciliation;
+
+  /// No description provided for @twinLive.
+  ///
+  /// In en, this message translates to:
+  /// **'Live'**
+  String get twinLive;
+
+  /// No description provided for @realtimeConnecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting'**
+  String get realtimeConnecting;
+
+  /// No description provided for @realtimeSubscribing.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscribing'**
+  String get realtimeSubscribing;
+
+  /// No description provided for @realtimeSyncing.
+  ///
+  /// In en, this message translates to:
+  /// **'Syncing'**
+  String get realtimeSyncing;
+
+  /// No description provided for @realtimeLive.
+  ///
+  /// In en, this message translates to:
+  /// **'Live'**
+  String get realtimeLive;
+
+  /// No description provided for @realtimeWaitingForSamples.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for samples'**
+  String get realtimeWaitingForSamples;
+
+  /// No description provided for @realtimeInterrupted.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection interrupted'**
+  String get realtimeInterrupted;
+
+  /// No description provided for @realtimeUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Unavailable'**
+  String get realtimeUnavailable;
+
+  /// No description provided for @realtimeUnauthorized.
+  ///
+  /// In en, this message translates to:
+  /// **'Unauthorized'**
+  String get realtimeUnauthorized;
+
+  /// No description provided for @realtimeReconnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Reconnect'**
+  String get realtimeReconnect;
+
+  /// No description provided for @realtimeLatestValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest value'**
+  String get realtimeLatestValue;
+
+  /// No description provided for @realtimeObservedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Measured at'**
+  String get realtimeObservedAt;
+
+  /// No description provided for @realtimeUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit'**
+  String get realtimeUnit;
+
+  /// No description provided for @realtimeGapNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'There may be data gaps in the 30s sliding window. Open the History tab for full data.'**
+  String get realtimeGapNotice;
+
+  /// No description provided for @realtimeStaleNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing stale data from before the connection was interrupted.'**
+  String get realtimeStaleNotice;
+
+  /// No description provided for @realtimeOpenHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Open History tab'**
+  String get realtimeOpenHistory;
+
+  /// No description provided for @videoLibraryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved Videos'**
+  String get videoLibraryTitle;
+
+  /// No description provided for @videoBackToGateway.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Gateway'**
+  String get videoBackToGateway;
+
+  /// No description provided for @videoEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No ready video clips yet.'**
+  String get videoEmpty;
+
+  /// No description provided for @videoLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load saved video list.'**
+  String get videoLoadError;
+
+  /// No description provided for @videoUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved video playback is currently unavailable.'**
+  String get videoUnavailable;
+
+  /// No description provided for @videoLoadMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Load more clips'**
+  String get videoLoadMore;
+
+  /// No description provided for @videoSelectPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a clip from the list to play.'**
+  String get videoSelectPrompt;
+
+  /// No description provided for @videoPlayButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Play video'**
+  String get videoPlayButton;
+
+  /// No description provided for @videoPauseButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get videoPauseButton;
+
+  /// No description provided for @videoCapturedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Captured at'**
+  String get videoCapturedAt;
+
+  /// No description provided for @videoReadyAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready at'**
+  String get videoReadyAt;
+
+  /// No description provided for @videoSizeBytes.
+  ///
+  /// In en, this message translates to:
+  /// **'Size'**
+  String get videoSizeBytes;
+
+  /// No description provided for @videoGrantError.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to obtain playback grant.'**
+  String get videoGrantError;
+
+  /// No description provided for @videoPlaybackError.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load or play video.'**
+  String get videoPlaybackError;
+
+  /// No description provided for @videoLoadingMetadata.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading video metadata...'**
+  String get videoLoadingMetadata;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

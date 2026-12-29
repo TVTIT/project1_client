@@ -276,6 +276,27 @@ class ApiClient {
     );
   }
 
+  /// Sends a validated JSON object verbatim, preserving decimal number tokens.
+  /// As with all mutations, this operation is never automatically replayed.
+  Future<ApiResponse> patchEncodedJson(
+    String path, {
+    required String jsonBody,
+    required String idempotencyKey,
+    Duration timeout = const Duration(seconds: 15),
+  }) {
+    final decoded = jsonDecode(jsonBody);
+    if (decoded is! Map<String, dynamic>) {
+      throw const FormatException('Expected a JSON object');
+    }
+    return _sendMutation(
+      method: 'PATCH',
+      path: path,
+      encodedJsonBody: jsonBody,
+      idempotencyKey: idempotencyKey,
+      timeout: timeout,
+    );
+  }
+
   /// Sends an authenticated DELETE mutation to the given relative [path].
   ///
   /// Safe mutation rules:
@@ -327,6 +348,7 @@ class ApiClient {
     required String method,
     required String path,
     Map<String, dynamic>? body,
+    String? encodedJsonBody,
     String? accept,
     String? idempotencyKey,
     String? customRequestId,
@@ -378,7 +400,10 @@ class ApiClient {
     }
 
     Object? encodedBody;
-    if (body != null) {
+    if (encodedJsonBody != null) {
+      headers['Content-Type'] = 'application/json; charset=utf-8';
+      encodedBody = encodedJsonBody;
+    } else if (body != null) {
       headers['Content-Type'] = 'application/json; charset=utf-8';
       encodedBody = jsonEncode(body);
     } else {
