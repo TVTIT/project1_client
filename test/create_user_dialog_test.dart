@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kite/app.dart';
@@ -10,6 +9,7 @@ import 'package:kite/core/router/routes.dart';
 import 'package:kite/features/users/data/user_dto.dart';
 import 'package:kite/features/users/data/user_repository.dart';
 import 'package:kite/features/users/presentation/create_user_dialog.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'permissions_test.dart';
 import 'session_test.dart';

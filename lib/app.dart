@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:kite_ui/shadcn.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'core/l10n/locale_controller.dart';
 import 'core/router/app_router.dart';
@@ -35,7 +35,7 @@ class KiteApp extends ConsumerWidget {
       ],
       child: ShadApp.router(
         onGenerateTitle: (context) => L.of(context).appName,
-        themeMode: theme.mode,
+        themeMode: shadThemeMode(theme.mode),
         theme: theme.data(Brightness.light),
         darkTheme: theme.data(Brightness.dark),
         locale: locale.locale,

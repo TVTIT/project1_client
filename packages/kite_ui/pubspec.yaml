@@ -21,6 +21,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  material_ui: ^1.14.0
 
   # The design language this layer is built on. Pre-1.0 and moving fast; the
   # whole point of this package is that consumers never name it directly.

@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -9,6 +8,7 @@ import 'package:kite/core/router/routes.dart';
 import 'package:kite/features/account/account_screen.dart';
 import 'package:kite/features/gateways/data/gateway_repository.dart';
 import 'package:kite/features/gateways/presentation/gateway_list_screen.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'gateway_list_provider_test.dart';
 import 'session_test.dart';

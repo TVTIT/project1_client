@@ -1,9 +1,9 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kite/features/digital_twin/data/sampling_snapshot.dart';
 import 'package:kite/features/digital_twin/presentation/sampling_snapshot_card.dart';
 import 'package:kite/l10n/app_localizations.dart';
 import 'package:kite_ui/shadcn.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   testWidgets('distinguishes desired and unconfirmed configuration', (

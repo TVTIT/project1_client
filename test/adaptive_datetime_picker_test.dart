@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kite/core/auth/session.dart';
@@ -12,6 +11,7 @@ import 'package:kite/shared/widgets/temporal_history_panel.dart';
 import 'package:kite/shared/widgets/temporal_history_table.dart';
 import 'package:kite_ui/kite_ui.dart';
 import 'package:kite_ui/shadcn.dart';
+import 'package:material_ui/material_ui.dart';
 
 class FakeDateTimeRepo implements DigitalTwinRepository {
   TemporalQueryParameters? lastQueryParams;

@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kite/app.dart';
@@ -14,6 +13,7 @@ import 'package:kite/core/theme/app_theme.dart';
 import 'package:kite/features/digital_twin/data/digital_twin_dto.dart';
 import 'package:kite/features/digital_twin/data/digital_twin_repository.dart';
 import 'package:kite/features/digital_twin/data/twin_detail.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'c7_detail_http_test.dart' show detailFixture, gatewayUrn;
 import 'c7_state_regression_test.dart';

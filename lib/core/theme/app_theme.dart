@@ -1,7 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-
 import 'package:kite_ui/shadcn.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Accents. Three is deliberate: enough to prove the theming is real, few
 /// enough that every one is checked in both brightnesses before release.

@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kite/core/auth/session.dart';
@@ -22,6 +21,7 @@ import 'package:kite/features/realtime_telemetry/presentation/realtime_telemetry
 import 'package:kite/l10n/app_localizations.dart';
 import 'package:kite/shared/widgets/temporal_history_controls.dart';
 import 'package:kite_ui/shadcn.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'session_test.dart';
 
