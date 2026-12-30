@@ -127,10 +127,6 @@ class _GatewayDetailScreenState extends ConsumerState<GatewayDetailScreen> {
                   ),
                   const SizedBox(height: KiteSpace.lg),
 
-                  // Stage 2 read-only banner
-                  _buildReadOnlyNotice(c, t, l),
-                  const SizedBox(height: KiteSpace.xl),
-
                   // Body content
                   _buildBody(context, ref, state, isMobile, c, t, l),
                 ],
@@ -259,33 +255,6 @@ class _GatewayDetailScreenState extends ConsumerState<GatewayDetailScreen> {
           ],
         ),
       ],
-    );
-  }
-
-  Widget _buildReadOnlyNotice(KiteColors c, KiteText t, L l) {
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: KiteSpace.lg,
-        vertical: KiteSpace.md,
-      ),
-      decoration: BoxDecoration(
-        color: c.muted.withValues(alpha: 0.3),
-        borderRadius: KiteRadius.allMd,
-        border: Border.all(color: c.border),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Icon(Icons.shield_outlined, size: 18, color: c.mutedForeground),
-          const SizedBox(width: KiteSpace.md),
-          Expanded(
-            child: Text(
-              l.gatewayReadOnlyNotice,
-              style: t.small.copyWith(color: c.mutedForeground),
-            ),
-          ),
-        ],
-      ),
     );
   }
 
