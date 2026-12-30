@@ -65,7 +65,7 @@ class LEn extends L {
   String get twinUnit => 'Unit';
 
   @override
-  String get twinObservedAt => 'Observed (UTC)';
+  String get twinObservedAt => 'Observed';
 
   @override
   String get twinRelationships => 'Sensors';
@@ -82,10 +82,40 @@ class LEn extends L {
   String get twinVersion => 'Version';
 
   @override
-  String get twinReportedAt => 'Last reported (UTC)';
+  String get twinReportedAt => 'Last reported';
 
   @override
-  String get twinDesiredAt => 'Last desired (UTC)';
+  String get twinDesiredAt => 'Last desired';
+
+  @override
+  String get twinReportedState => 'Reported state';
+
+  @override
+  String get twinDesiredState => 'Desired state';
+
+  @override
+  String get twinStateValue => 'Value';
+
+  @override
+  String get twinStateSampleInterval => 'Sampling interval';
+
+  @override
+  String get twinStateConfiguration => 'Configuration';
+
+  @override
+  String get twinStateAppliedAt => 'Applied at';
+
+  @override
+  String get twinStateDesiredVersion => 'Desired version';
+
+  @override
+  String get twinStateReportedVersion => 'Reported version';
+
+  @override
+  String get twinStateStatus => 'Status';
+
+  @override
+  String get twinStateTimestamp => 'Timestamp';
 
   @override
   String get twinTypeFilter => 'Entity type';
@@ -103,7 +133,7 @@ class LEn extends L {
   String get twinType => 'Type';
 
   @override
-  String get twinModifiedAt => 'Modified (UTC)';
+  String get twinModifiedAt => 'Modified';
 
   @override
   String get twinEmpty => 'No assigned Digital Twins match these filters.';

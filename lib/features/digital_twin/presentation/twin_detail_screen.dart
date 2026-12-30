@@ -18,7 +18,6 @@ import '../../gateways/data/gateway_dto.dart';
 import '../../gateways/providers/gateway_detail_provider.dart';
 import '../../gateways/providers/gateway_list_provider.dart';
 import '../data/digital_twin_dto.dart';
-import '../data/twin_json_display.dart';
 import '../providers/digital_twin_providers.dart';
 import '../providers/metadata_edit_provider.dart';
 import '../providers/sensor_command_provider.dart';
@@ -63,9 +62,10 @@ class _TwinDetailScreenState extends ConsumerState<TwinDetailScreen> {
           // Back button and header
           Align(
             alignment: Alignment.centerLeft,
-            child: TextButton(
+            child: TextButton.icon(
               onPressed: () => context.go(R.digitalTwins),
-              child: Text(l.twinBackToList),
+              icon: const Icon(Icons.arrow_back, size: 18),
+              label: Text(l.twinBackToList),
             ),
           ),
           const SizedBox(height: KiteSpace.lg),
@@ -78,20 +78,7 @@ class _TwinDetailScreenState extends ConsumerState<TwinDetailScreen> {
               spacing: KiteSpace.md,
               runSpacing: KiteSpace.sm,
               children: [
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(l.twinOpen, style: text.h3),
-                    const SizedBox(height: KiteSpace.xs),
-                    SelectableText(
-                      entity.urn,
-                      style: text.muted.copyWith(
-                        fontSize: 12,
-                        fontFamily: 'monospace',
-                      ),
-                    ),
-                  ],
-                ),
+                SelectableText(entity.urn, style: text.h3),
               ],
             ),
             const SizedBox(height: KiteSpace.xl),
@@ -960,22 +947,319 @@ class _TwinStatePaneState extends ConsumerState<_TwinStatePane> {
           ],
           Text(l.twinReadOnly, style: KiteText.of(context).muted),
           const SizedBox(height: KiteSpace.md),
-          Text('reported_state', style: KiteText.of(context).large),
-          SelectableText(formatTwinJson(data.reportedState)),
-          Text('${l.twinVersion}: ${data.reportedVersion}'),
-          Text('${l.twinReportedAt}: ${date(data.lastReportedAt)}'),
-          const SizedBox(height: KiteSpace.md),
-          Text('desired_state', style: KiteText.of(context).large),
-          SelectableText(formatTwinJson(data.desiredState)),
-          Text('${l.twinVersion}: ${data.desiredVersion}'),
-          Text('${l.twinDesiredAt}: ${date(data.lastDesiredAt)}'),
-          Text('${l.twinModifiedAt}: ${date(data.updatedAt)}'),
+          _TwinStateSectionCard(
+            title: l.twinReportedState,
+            stateData: data.reportedState,
+            metadata: [
+              (l.twinVersion, data.reportedVersion, true),
+              (l.twinReportedAt, date(data.lastReportedAt), false),
+            ],
+          ),
+          const SizedBox(height: KiteSpace.lg),
+          _TwinStateSectionCard(
+            title: l.twinDesiredState,
+            stateData: data.desiredState,
+            metadata: [
+              (l.twinVersion, data.desiredVersion, true),
+              (l.twinDesiredAt, date(data.lastDesiredAt), false),
+              (l.twinModifiedAt, date(data.updatedAt), false),
+            ],
+          ),
           if (data.type == 'Sensor' && controlEnabled) ...[
             const SizedBox(height: KiteSpace.xl),
             SensorCommandPanel(entityId: widget.entityId, canWrite: canWrite),
           ],
         ],
       ],
+    );
+  }
+}
+
+class _TwinStateSectionCard extends StatelessWidget {
+  const _TwinStateSectionCard({
+    required this.title,
+    required this.stateData,
+    required this.metadata,
+  });
+
+  final String title;
+  final Map<String, dynamic> stateData;
+  final List<(String label, String value, bool isMonospace)> metadata;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context);
+    final t = KiteText.of(context);
+    final c = KiteColors.of(context);
+
+    return Container(
+      padding: const EdgeInsets.all(KiteSpace.xl),
+      decoration: BoxDecoration(
+        color: c.card,
+        border: Border.all(color: c.border),
+        borderRadius: KiteRadius.allLg,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(title, style: t.h4),
+          const SizedBox(height: KiteSpace.md),
+          Wrap(
+            spacing: KiteSpace.xxl,
+            runSpacing: KiteSpace.md,
+            children: [
+              for (final item in metadata)
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(item.$1, style: t.muted.copyWith(fontSize: 12)),
+                    const SizedBox(height: KiteSpace.xs),
+                    SelectableText(
+                      item.$2,
+                      style: item.$3
+                          ? t.p.copyWith(
+                              fontFamily: 'monospace',
+                              fontWeight: FontWeight.w500,
+                            )
+                          : t.p.copyWith(fontWeight: FontWeight.w500),
+                    ),
+                  ],
+                ),
+            ],
+          ),
+          const SizedBox(height: KiteSpace.lg),
+          const Divider(height: 1),
+          const SizedBox(height: KiteSpace.lg),
+          if (stateData.isEmpty)
+            Text(l.twinNoData, style: t.muted)
+          else
+            _TwinStateFieldsView(data: stateData),
+        ],
+      ),
+    );
+  }
+}
+
+class _TwinStateFieldsView extends StatelessWidget {
+  const _TwinStateFieldsView({required this.data});
+
+  final Map<String, dynamic> data;
+
+  static const Set<String> _hiddenKeys = {'sequence_num'};
+
+  static final RegExp _isoUtcPattern = RegExp(
+    r'^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,6})?Z$',
+  );
+
+  String _labelForKey(String key, L l) {
+    return switch (key) {
+      'unit' || 'measurement_unit' || 'measurementUnit' => l.twinUnit,
+      'value' || 'measurement' => l.twinStateValue,
+      'sample_interval_us' => l.twinStateSampleInterval,
+      'observed_at' || 'observedAt' => l.twinObservedAt,
+      'applied_at' || 'appliedAt' => l.twinStateAppliedAt,
+      'updated_at' || 'updatedAt' || 'modified_at' || 'modifiedAt' =>
+        l.twinModifiedAt,
+      'timestamp' => l.twinStateTimestamp,
+      'configuration' => l.twinStateConfiguration,
+      'desired_version' => l.twinStateDesiredVersion,
+      'reported_version' => l.twinStateReportedVersion,
+      'status' => l.twinStateStatus,
+      'name' => l.twinName,
+      'description' => l.twinDescription,
+      _ => _humanizeKey(key),
+    };
+  }
+
+  String _humanizeKey(String key) {
+    final spaced = key
+        .replaceAllMapped(
+          RegExp(r'([a-z0-9])([A-Z])'),
+          (m) => '${m[1]} ${m[2]}',
+        )
+        .replaceAll('_', ' ')
+        .trim();
+    if (spaced.isEmpty) return key;
+    return '${spaced[0].toUpperCase()}${spaced.substring(1)}';
+  }
+
+  (String text, bool isMonospace) _formatScalar(
+    String key,
+    Object? value,
+    L l,
+  ) {
+    if (value == null) return (l.twinNoData, false);
+    if (key == 'sample_interval_us' && (value is num || value is BigInt)) {
+      return ('$value µs', true);
+    }
+    if (value is BigInt || value is num) {
+      return (value.toString(), true);
+    }
+    if (value is bool) {
+      return (value.toString(), true);
+    }
+    if (value is String) {
+      if (_isoUtcPattern.hasMatch(value)) {
+        final parsed = DateTime.tryParse(value);
+        if (parsed != null) {
+          return (formatLocalDateTime(parsed), false);
+        }
+      }
+      return (value.isEmpty ? l.twinNoData : value, false);
+    }
+    return (value.toString(), false);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context);
+    final t = KiteText.of(context);
+    final c = KiteColors.of(context);
+
+    final scalarEntries = <MapEntry<String, dynamic>>[];
+    final complexEntries = <MapEntry<String, dynamic>>[];
+
+    for (final entry in data.entries) {
+      if (_hiddenKeys.contains(entry.key)) continue;
+      if (entry.value is Map || entry.value is List) {
+        complexEntries.add(entry);
+      } else {
+        scalarEntries.add(entry);
+      }
+    }
+
+    if (scalarEntries.isEmpty && complexEntries.isEmpty) {
+      return Text(l.twinNoData, style: t.muted);
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (scalarEntries.isNotEmpty)
+          Wrap(
+            spacing: KiteSpace.xxl,
+            runSpacing: KiteSpace.lg,
+            children: [
+              for (final entry in scalarEntries)
+                Builder(
+                  builder: (context) {
+                    final formatted = _formatScalar(entry.key, entry.value, l);
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          _labelForKey(entry.key, l),
+                          style: t.muted.copyWith(fontSize: 12),
+                        ),
+                        const SizedBox(height: KiteSpace.xs),
+                        SelectableText(
+                          formatted.$1,
+                          style: formatted.$2
+                              ? t.p.copyWith(
+                                  fontFamily: 'monospace',
+                                  fontWeight: FontWeight.w500,
+                                )
+                              : t.p.copyWith(fontWeight: FontWeight.w500),
+                        ),
+                      ],
+                    );
+                  },
+                ),
+            ],
+          ),
+        for (int i = 0; i < complexEntries.length; i++) ...[
+          if (scalarEntries.isNotEmpty || i > 0)
+            const SizedBox(height: KiteSpace.lg),
+          _buildComplexEntry(context, complexEntries[i], l, t, c),
+        ],
+      ],
+    );
+  }
+
+  Widget _buildComplexEntry(
+    BuildContext context,
+    MapEntry<String, dynamic> entry,
+    L l,
+    KiteText t,
+    KiteColors c,
+  ) {
+    final label = _labelForKey(entry.key, l);
+    final value = entry.value;
+
+    if (value is Map) {
+      final nestedMap = Map<String, dynamic>.from(value);
+      return Container(
+        padding: const EdgeInsets.all(KiteSpace.lg),
+        decoration: BoxDecoration(
+          color: c.muted.withValues(alpha: 0.2),
+          border: Border.all(color: c.border),
+          borderRadius: KiteRadius.allMd,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              label,
+              style: t.small.copyWith(fontWeight: FontWeight.w600),
+            ),
+            const SizedBox(height: KiteSpace.md),
+            if (nestedMap.isEmpty)
+              Text(l.twinNoData, style: t.muted)
+            else
+              _TwinStateFieldsView(data: nestedMap),
+          ],
+        ),
+      );
+    }
+
+    final list = value as List;
+    return Container(
+      padding: const EdgeInsets.all(KiteSpace.lg),
+      decoration: BoxDecoration(
+        color: c.muted.withValues(alpha: 0.2),
+        border: Border.all(color: c.border),
+        borderRadius: KiteRadius.allMd,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            label,
+            style: t.small.copyWith(fontWeight: FontWeight.w600),
+          ),
+          const SizedBox(height: KiteSpace.md),
+          if (list.isEmpty)
+            Text(l.twinNoData, style: t.muted)
+          else
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (int i = 0; i < list.length; i++) ...[
+                  if (i > 0) const SizedBox(height: KiteSpace.sm),
+                  if (list[i] is Map)
+                    Container(
+                      padding: const EdgeInsets.all(KiteSpace.md),
+                      decoration: BoxDecoration(
+                        color: c.card,
+                        border: Border.all(color: c.border),
+                        borderRadius: KiteRadius.allSm,
+                      ),
+                      child: _TwinStateFieldsView(
+                        data: Map<String, dynamic>.from(list[i] as Map),
+                      ),
+                    )
+                  else
+                    SelectableText(
+                      _formatScalar('', list[i], l).$1,
+                      style: t.p.copyWith(fontWeight: FontWeight.w500),
+                    ),
+                ],
+              ],
+            ),
+        ],
+      ),
     );
   }
 }
