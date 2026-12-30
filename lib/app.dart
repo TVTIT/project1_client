@@ -42,6 +42,37 @@ class KiteApp extends ConsumerWidget {
         supportedLocales: L.supportedLocales,
         localizationsDelegates: L.localizationsDelegates,
         routerConfig: ref.watch(routerProvider),
+        builder: (context, child) {
+          final shad = ShadTheme.of(context);
+          final cs = shad.colorScheme;
+          final isDark = shad.brightness == Brightness.dark;
+          final base = isDark ? ThemeData.dark() : ThemeData.light();
+          return Theme(
+            data: base.copyWith(
+              colorScheme: base.colorScheme.copyWith(
+                brightness: shad.brightness,
+                primary: cs.primary,
+                onPrimary: cs.primaryForeground,
+                secondary: cs.secondary,
+                onSecondary: cs.secondaryForeground,
+                error: cs.destructive,
+                onError: cs.destructiveForeground,
+                surface: cs.card,
+                onSurface: cs.foreground,
+                surfaceContainerHighest: cs.muted,
+                onSurfaceVariant: cs.mutedForeground,
+                outline: cs.border,
+                outlineVariant: cs.input,
+              ),
+              scaffoldBackgroundColor: cs.background,
+              canvasColor: cs.card,
+              cardColor: cs.card,
+              dividerColor: cs.border,
+              dialogTheme: DialogThemeData(backgroundColor: cs.card),
+            ),
+            child: child ?? const SizedBox.shrink(),
+          );
+        },
       ),
     );
   }
