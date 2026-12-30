@@ -42,24 +42,26 @@ class EmptyState extends StatelessWidget {
     final c = KiteColors.of(context);
     final t = KiteText.of(context);
     return Center(
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 340),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(Icons.inbox_outlined, size: 32, color: c.mutedForeground),
-            const SizedBox(height: KiteSpace.lg),
-            Text(title, style: t.large, textAlign: TextAlign.center),
-            const SizedBox(height: KiteSpace.sm),
-            Text(message, style: t.muted, textAlign: TextAlign.center),
-            if (actionLabel != null) ...[
-              const SizedBox(height: KiteSpace.xl),
-              KiteButton.outline(
-                onPressed: onAction,
-                child: Text(actionLabel!),
-              ),
+      child: SingleChildScrollView(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 340),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(Icons.inbox_outlined, size: 32, color: c.mutedForeground),
+              const SizedBox(height: KiteSpace.lg),
+              Text(title, style: t.large, textAlign: TextAlign.center),
+              const SizedBox(height: KiteSpace.sm),
+              Text(message, style: t.muted, textAlign: TextAlign.center),
+              if (actionLabel != null) ...[
+                const SizedBox(height: KiteSpace.xl),
+                KiteButton.outline(
+                  onPressed: onAction,
+                  child: Text(actionLabel!),
+                ),
+              ],
             ],
-          ],
+          ),
         ),
       ),
     );
@@ -77,29 +79,31 @@ class ErrorState extends StatelessWidget {
     final c = KiteColors.of(context);
     final t = KiteText.of(context);
     return Center(
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 380),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(Icons.error_outline, size: 32, color: c.destructive),
-            const SizedBox(height: KiteSpace.lg),
-            Text(
-              'Something went wrong',
-              style: t.large,
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: KiteSpace.sm),
-            // Say what failed and how to recover — no apologies, no vagueness.
-            Text(message, style: t.muted, textAlign: TextAlign.center),
-            if (onRetry != null) ...[
-              const SizedBox(height: KiteSpace.xl),
-              KiteButton.outline(
-                onPressed: onRetry,
-                child: const Text('Try again'),
+      child: SingleChildScrollView(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 380),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(Icons.error_outline, size: 32, color: c.destructive),
+              const SizedBox(height: KiteSpace.lg),
+              Text(
+                'Something went wrong',
+                style: t.large,
+                textAlign: TextAlign.center,
               ),
+              const SizedBox(height: KiteSpace.sm),
+              // Say what failed and how to recover — no apologies, no vagueness.
+              Text(message, style: t.muted, textAlign: TextAlign.center),
+              if (onRetry != null) ...[
+                const SizedBox(height: KiteSpace.xl),
+                KiteButton.outline(
+                  onPressed: onRetry,
+                  child: const Text('Try again'),
+                ),
+              ],
             ],
-          ],
+          ),
         ),
       ),
     );

@@ -77,7 +77,7 @@ class NavGroup {
 
 const kNavGroups = <NavGroup>[
   NavGroup('Overview', [
-    NavItem('Bảng điều khiển', R.dashboard, Icons.dashboard_outlined),
+    //NavItem('Bảng điều khiển', R.dashboard, Icons.dashboard_outlined),
     NavItem('Quản lý Gateway', R.gateways, Icons.router_outlined),
     NavItem('Digital Twins', R.digitalTwins, Icons.hub_outlined),
     NavItem(

@@ -68,11 +68,10 @@ void main() {
             ),
           );
     }
+    container.read(routerProvider).go(R.digitalTwins);
     await tester.pumpWidget(
       UncontrolledProviderScope(container: container, child: const KiteApp()),
     );
-    await tester.pumpAndSettle();
-    container.read(routerProvider).go(R.digitalTwins);
     await tester.pumpAndSettle();
   }
 

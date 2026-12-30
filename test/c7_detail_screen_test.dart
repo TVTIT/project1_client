@@ -98,7 +98,8 @@ void main() {
       await tester.pumpAndSettle();
       expect(repo.stateCalls, 1);
       expect(find.textContaining('9223372036854775807'), findsWidgets);
-      expect(find.textContaining('"small": 12'), findsOneWidget);
+      expect(find.text('Small'), findsOneWidget);
+      expect(find.text('12'), findsOneWidget);
       expect(find.textContaining('Không có dữ liệu'), findsWidgets);
       expect(tester.takeException(), isNull);
       await tester.tap(find.text('Thông tin'));

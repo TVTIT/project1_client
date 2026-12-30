@@ -77,9 +77,7 @@ class _TwinDetailScreenState extends ConsumerState<TwinDetailScreen> {
               crossAxisAlignment: WrapCrossAlignment.center,
               spacing: KiteSpace.md,
               runSpacing: KiteSpace.sm,
-              children: [
-                SelectableText(entity.urn, style: text.h3),
-              ],
+              children: [SelectableText(entity.urn, style: text.h3)],
             ),
             const SizedBox(height: KiteSpace.xl),
 
@@ -1059,8 +1057,10 @@ class _TwinStateFieldsView extends StatelessWidget {
       'sample_interval_us' => l.twinStateSampleInterval,
       'observed_at' || 'observedAt' => l.twinObservedAt,
       'applied_at' || 'appliedAt' => l.twinStateAppliedAt,
-      'updated_at' || 'updatedAt' || 'modified_at' || 'modifiedAt' =>
-        l.twinModifiedAt,
+      'updated_at' ||
+      'updatedAt' ||
+      'modified_at' ||
+      'modifiedAt' => l.twinModifiedAt,
       'timestamp' => l.twinStateTimestamp,
       'configuration' => l.twinStateConfiguration,
       'desired_version' => l.twinStateDesiredVersion,
@@ -1200,10 +1200,7 @@ class _TwinStateFieldsView extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(
-              label,
-              style: t.small.copyWith(fontWeight: FontWeight.w600),
-            ),
+            Text(label, style: t.small.copyWith(fontWeight: FontWeight.w600)),
             const SizedBox(height: KiteSpace.md),
             if (nestedMap.isEmpty)
               Text(l.twinNoData, style: t.muted)
@@ -1225,10 +1222,7 @@ class _TwinStateFieldsView extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(
-            label,
-            style: t.small.copyWith(fontWeight: FontWeight.w600),
-          ),
+          Text(label, style: t.small.copyWith(fontWeight: FontWeight.w600)),
           const SizedBox(height: KiteSpace.md),
           if (list.isEmpty)
             Text(l.twinNoData, style: t.muted)

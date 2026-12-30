@@ -31,7 +31,7 @@ final routerProvider = Provider<GoRouter>((ref) {
   ref.onDispose(refresh.dispose);
 
   return GoRouter(
-    initialLocation: R.dashboard,
+    initialLocation: R.gateways,
     refreshListenable: refresh,
     redirect: (context, state) {
       final session = ref.read(sessionProvider);
@@ -51,7 +51,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       final signedIn = session.isAuthenticated;
 
       if (!signedIn && !onAuth) return R.signIn;
-      if (signedIn && onAuth) return R.dashboard;
+      if (signedIn && (onAuth || matched == R.dashboard)) return R.gateways;
 
       // Protected route: /gateways/provision is accessible only by confirmed Platform Admins.
       if (signedIn && matched == R.gatewayProvision) {
@@ -73,7 +73,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           return null;
         }
         if (!permState.isPlatformAdmin) {
-          return R.dashboard;
+          return R.gateways;
         }
       }
 

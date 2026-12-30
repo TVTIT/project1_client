@@ -219,6 +219,7 @@ class _GatewayListScreenState extends ConsumerState<GatewayListScreen> {
         ),
         Wrap(
           spacing: KiteSpace.sm,
+          runSpacing: KiteSpace.sm,
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             if (isPlatformAdmin) ...[
@@ -230,7 +231,9 @@ class _GatewayListScreenState extends ConsumerState<GatewayListScreen> {
               KiteButton.outline(
                 onPressed: () => showMqttCredentialDialog(context),
                 leading: const Icon(Icons.vpn_key_outlined, size: 16),
-                child: const Text('Quản lý MQTT theo mã trạm'),
+                child: Text(
+                  isMobile ? 'Quản lý MQTT' : 'Quản lý MQTT theo mã trạm',
+                ),
               ),
             ],
             KiteButton.outline(

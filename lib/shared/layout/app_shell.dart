@@ -62,7 +62,7 @@ class AppShell extends ConsumerWidget {
           children: [
             if (!mobile)
               SizedBox(
-                width: 248,
+                width: 280,
                 child: DecoratedBox(
                   decoration: BoxDecoration(
                     color: c.card,
@@ -92,7 +92,6 @@ class _SidebarBody extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final t = KiteText.of(context);
     final isPlatformAdmin = ref.watch(isPlatformAdminProvider);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -111,22 +110,6 @@ class _SidebarBody extends ConsumerWidget {
             padding: const EdgeInsets.symmetric(horizontal: KiteSpace.md),
             children: [
               for (final group in kNavGroups) ...[
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(
-                    KiteSpace.md,
-                    KiteSpace.sm,
-                    KiteSpace.md,
-                    KiteSpace.xs,
-                  ),
-                  child: Text(
-                    group.labelOf(L.of(context)).toUpperCase(),
-                    style: t.muted.copyWith(
-                      fontSize: 10,
-                      letterSpacing: 0.8,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ),
                 for (final item in group.items)
                   if (item.inSidebar && (!item.adminOnly || isPlatformAdmin))
                     _NavTile(

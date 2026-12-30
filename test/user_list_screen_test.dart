@@ -170,10 +170,8 @@ void main() {
             .read(userPermissionsProvider.notifier)
             .loadPermissions();
 
-        await tester.pumpWidget(createTestWidget(container));
-        await tester.pumpAndSettle();
-
         container.read(routerProvider).go(R.adminUsers);
+        await tester.pumpWidget(createTestWidget(container));
         await tester.pumpAndSettle();
 
         expect(find.text('Quản lý Người dùng'), findsAtLeast(1));
@@ -219,10 +217,8 @@ void main() {
             .read(userPermissionsProvider.notifier)
             .loadPermissions();
 
-        await tester.pumpWidget(createTestWidget(container));
-        await tester.pumpAndSettle();
-
         container.read(routerProvider).go(R.adminUsers);
+        await tester.pumpWidget(createTestWidget(container));
         await tester.pumpAndSettle();
 
         expect(
