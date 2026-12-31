@@ -943,8 +943,6 @@ class _TwinStatePaneState extends ConsumerState<_TwinStatePane> {
             ),
             const SizedBox(height: KiteSpace.xl),
           ],
-          Text(l.twinReadOnly, style: KiteText.of(context).muted),
-          const SizedBox(height: KiteSpace.md),
           _TwinStateSectionCard(
             title: l.twinReportedState,
             stateData: data.reportedState,
