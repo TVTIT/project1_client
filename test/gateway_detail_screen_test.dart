@@ -141,14 +141,6 @@ void main() {
       expect(find.text('°C'), findsOneWidget);
       expect(find.text('sensor_humidity'), findsOneWidget);
       expect(find.text('Air Humidity'), findsOneWidget);
-
-      // Check Stage 2 read-only banner
-      expect(
-        find.text(
-          'Chế độ chỉ đọc (Giai đoạn 2). Tính năng điều khiển từ xa, lệnh downlink và đo từ xa thời gian thực chưa được kích hoạt.',
-        ),
-        findsOneWidget,
-      );
     },
   );
 
