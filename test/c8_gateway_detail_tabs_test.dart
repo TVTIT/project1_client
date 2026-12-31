@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kite/core/auth/permissions.dart';
@@ -14,6 +13,7 @@ import 'package:kite/features/gateways/presentation/gateway_detail_screen.dart';
 import 'package:kite/l10n/app_localizations.dart';
 import 'package:kite/shared/widgets/temporal_history_panel.dart';
 import 'package:kite_ui/shadcn.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'gateway_list_provider_test.dart';
 import 'permissions_test.dart';

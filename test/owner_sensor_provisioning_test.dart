@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -18,6 +17,7 @@ import 'package:kite/features/gateways/data/gateway_repository.dart';
 import 'package:kite/features/gateways/presentation/create_sensor_dialog.dart';
 import 'package:kite/features/gateways/providers/gateway_detail_provider.dart';
 import 'package:kite_ui/kite_ui.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'gateway_list_provider_test.dart';
 import 'permissions_test.dart';

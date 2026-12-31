@@ -66,7 +66,7 @@ class LVi extends L {
   String get twinUnit => 'Đơn vị';
 
   @override
-  String get twinObservedAt => 'Thời điểm đo (UTC)';
+  String get twinObservedAt => 'Thời điểm đo';
 
   @override
   String get twinRelationships => 'Cảm biến';
@@ -83,10 +83,40 @@ class LVi extends L {
   String get twinVersion => 'Phiên bản';
 
   @override
-  String get twinReportedAt => 'Báo cáo gần nhất (UTC)';
+  String get twinReportedAt => 'Báo cáo gần nhất';
 
   @override
-  String get twinDesiredAt => 'Yêu cầu gần nhất (UTC)';
+  String get twinDesiredAt => 'Yêu cầu gần nhất';
+
+  @override
+  String get twinReportedState => 'Trạng thái báo cáo';
+
+  @override
+  String get twinDesiredState => 'Trạng thái mong muốn';
+
+  @override
+  String get twinStateValue => 'Giá trị';
+
+  @override
+  String get twinStateSampleInterval => 'Chu kỳ lấy mẫu';
+
+  @override
+  String get twinStateConfiguration => 'Cấu hình';
+
+  @override
+  String get twinStateAppliedAt => 'Thời điểm áp dụng';
+
+  @override
+  String get twinStateDesiredVersion => 'Phiên bản mong muốn';
+
+  @override
+  String get twinStateReportedVersion => 'Phiên bản báo cáo';
+
+  @override
+  String get twinStateStatus => 'Trạng thái';
+
+  @override
+  String get twinStateTimestamp => 'Thời điểm';
 
   @override
   String get twinTypeFilter => 'Loại thực thể';
@@ -104,7 +134,7 @@ class LVi extends L {
   String get twinType => 'Loại';
 
   @override
-  String get twinModifiedAt => 'Cập nhật (UTC)';
+  String get twinModifiedAt => 'Cập nhật';
 
   @override
   String get twinEmpty => 'Không có bản sao số được gán phù hợp với bộ lọc.';

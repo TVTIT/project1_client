@@ -6,9 +6,12 @@ import 'package:kite/core/auth/permissions.dart';
 import 'package:kite/core/auth/session.dart';
 import 'package:kite/core/router/app_router.dart';
 import 'package:kite/core/router/routes.dart';
+import 'package:kite/features/gateways/data/gateway_repository.dart';
+import 'package:kite/features/gateways/presentation/gateway_list_screen.dart';
 import 'package:kite/features/users/presentation/user_list_screen.dart';
 import 'package:kite/shared/widgets/app_brand.dart';
 
+import 'gateway_list_provider_test.dart';
 import 'permissions_test.dart';
 import 'session_test.dart';
 
@@ -79,7 +82,7 @@ void main() {
     },
   );
 
-  testWidgets('authenticated user can view protected / (PlaceholderScreen)', (
+  testWidgets('authenticated user accessing / is redirected to /gateways', (
     tester,
   ) async {
     tester.view.physicalSize = const Size(1280, 800);
@@ -93,8 +96,12 @@ void main() {
       email: 'nguyenvana@example.com',
     );
 
+    final fakeGateways = FakeGatewayRepository();
     final container = ProviderContainer(
-      overrides: [authRepositoryProvider.overrideWithValue(fakeRepo)],
+      overrides: [
+        authRepositoryProvider.overrideWithValue(fakeRepo),
+        gatewayRepositoryProvider.overrideWithValue(fakeGateways),
+      ],
     );
     addTearDown(container.dispose);
 
@@ -106,19 +113,15 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    // Verify on PlaceholderScreen
-    expect(find.text('Hệ thống Quản lý IoT & Digital Twin'), findsWidgets);
-    expect(find.text('Giai đoạn 1 · Khung giao diện'), findsOneWidget);
+    // Navigating directly to / redirects to /gateways
+    container.read(routerProvider).go(R.dashboard);
+    await tester.pumpAndSettle();
+
     expect(
-      find.text('Xác thực hoạt động (Stage 2 Auth Active)'),
-      findsOneWidget,
+      container.read(routerProvider).routeInformationProvider.value.uri.path,
+      R.gateways,
     );
-    expect(
-      find.text(
-        'Chào mừng Nguyễn Văn A (nguyenvana@example.com) đã đăng nhập vào hệ thống.',
-      ),
-      findsOneWidget,
-    );
+    expect(find.byType(GatewayListScreen), findsOneWidget);
   });
 
   testWidgets('/license is accessible when unauthenticated', (tester) async {
@@ -156,15 +159,19 @@ void main() {
     const Size(1366, 768),
     const Size(1920, 1080),
   ]) {
-    testWidgets('authenticated placeholder fits ${size.width} px', (
+    testWidgets('authenticated default /gateways fits ${size.width} px', (
       tester,
     ) async {
       tester.view.physicalSize = size;
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
+      final fakeGateways = FakeGatewayRepository();
       final container = ProviderContainer(
-        overrides: [authRepositoryProvider.overrideWithValue(fakeRepo)],
+        overrides: [
+          authRepositoryProvider.overrideWithValue(fakeRepo),
+          gatewayRepositoryProvider.overrideWithValue(fakeGateways),
+        ],
       );
       addTearDown(container.dispose);
       container
@@ -180,7 +187,7 @@ void main() {
         UncontrolledProviderScope(container: container, child: const KiteApp()),
       );
       await tester.pumpAndSettle();
-      expect(find.text('Trạng thái Hệ thống Client'), findsOneWidget);
+      expect(find.byType(GatewayListScreen), findsOneWidget);
       final exc = tester.takeException();
       expect(exc, isNull);
     });
@@ -274,6 +281,7 @@ void main() {
         overrides: [
           authRepositoryProvider.overrideWithValue(fakeRepo),
           permissionsRepositoryProvider.overrideWithValue(fakePerms),
+          gatewayRepositoryProvider.overrideWithValue(FakeGatewayRepository()),
         ],
       );
       addTearDown(container.dispose);
@@ -292,11 +300,11 @@ void main() {
       container.read(routerProvider).go(R.adminUsers);
       await tester.pumpAndSettle();
 
-      // Redirected back to dashboard
+      // Redirected back to gateways
       expect(find.byType(UserListScreen), findsNothing);
       expect(
         container.read(routerProvider).routeInformationProvider.value.uri.path,
-        R.dashboard,
+        R.gateways,
       );
     },
   );

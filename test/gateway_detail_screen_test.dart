@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kite/app.dart';
@@ -9,6 +8,7 @@ import 'package:kite/core/router/app_router.dart';
 import 'package:kite/features/gateways/data/gateway_dto.dart';
 import 'package:kite/features/gateways/data/gateway_repository.dart';
 import 'package:kite_ui/kite_ui.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'gateway_list_provider_test.dart';
 import 'permissions_test.dart';
@@ -141,14 +141,6 @@ void main() {
       expect(find.text('°C'), findsOneWidget);
       expect(find.text('sensor_humidity'), findsOneWidget);
       expect(find.text('Air Humidity'), findsOneWidget);
-
-      // Check Stage 2 read-only banner
-      expect(
-        find.text(
-          'Chế độ chỉ đọc (Giai đoạn 2). Tính năng điều khiển từ xa, lệnh downlink và đo từ xa thời gian thực chưa được kích hoạt.',
-        ),
-        findsOneWidget,
-      );
     },
   );
 

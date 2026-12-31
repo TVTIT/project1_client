@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:kite_ui/kite_ui.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../core/auth/permissions.dart';
 import '../../../core/network/api_exception.dart';
@@ -219,6 +219,7 @@ class _GatewayListScreenState extends ConsumerState<GatewayListScreen> {
         ),
         Wrap(
           spacing: KiteSpace.sm,
+          runSpacing: KiteSpace.sm,
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             if (isPlatformAdmin) ...[
@@ -230,7 +231,9 @@ class _GatewayListScreenState extends ConsumerState<GatewayListScreen> {
               KiteButton.outline(
                 onPressed: () => showMqttCredentialDialog(context),
                 leading: const Icon(Icons.vpn_key_outlined, size: 16),
-                child: const Text('Quản lý MQTT theo mã trạm'),
+                child: Text(
+                  isMobile ? 'Quản lý MQTT' : 'Quản lý MQTT theo mã trạm',
+                ),
               ),
             ],
             KiteButton.outline(

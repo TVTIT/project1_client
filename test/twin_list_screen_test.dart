@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kite/app.dart';
@@ -11,6 +10,7 @@ import 'package:kite/features/digital_twin/presentation/twin_list_screen.dart';
 import 'package:kite/features/digital_twin/providers/twin_list_provider.dart';
 import 'package:kite/features/gateways/data/gateway_dto.dart';
 import 'package:kite/features/gateways/data/gateway_repository.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'gateway_list_provider_test.dart';
 import 'permissions_test.dart';
@@ -68,11 +68,10 @@ void main() {
             ),
           );
     }
+    container.read(routerProvider).go(R.digitalTwins);
     await tester.pumpWidget(
       UncontrolledProviderScope(container: container, child: const KiteApp()),
     );
-    await tester.pumpAndSettle();
-    container.read(routerProvider).go(R.digitalTwins);
     await tester.pumpAndSettle();
   }
 

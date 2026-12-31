@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -7,7 +6,11 @@ import 'package:kite/core/auth/session.dart';
 import 'package:kite/core/router/app_router.dart';
 import 'package:kite/core/router/routes.dart';
 import 'package:kite/features/account/account_screen.dart';
+import 'package:kite/features/gateways/data/gateway_repository.dart';
+import 'package:kite/features/gateways/presentation/gateway_list_screen.dart';
+import 'package:material_ui/material_ui.dart';
 
+import 'gateway_list_provider_test.dart';
 import 'session_test.dart';
 
 void main() {
@@ -248,7 +251,7 @@ void main() {
     },
   );
 
-  testWidgets('back to dashboard button on /account navigates to /', (
+  testWidgets('back to dashboard button on /account redirects to /gateways', (
     tester,
   ) async {
     tester.view.physicalSize = const Size(1280, 800);
@@ -263,7 +266,10 @@ void main() {
     );
 
     final container = ProviderContainer(
-      overrides: [authRepositoryProvider.overrideWithValue(fakeRepo)],
+      overrides: [
+        authRepositoryProvider.overrideWithValue(fakeRepo),
+        gatewayRepositoryProvider.overrideWithValue(FakeGatewayRepository()),
+      ],
     );
     addTearDown(container.dispose);
     container.read(sessionProvider.notifier).setSession(testUser);
@@ -283,8 +289,12 @@ void main() {
     await tester.tap(backButton);
     await tester.pumpAndSettle();
 
-    // Now back on dashboard
-    expect(find.text('Giai đoạn 1 · Khung giao diện'), findsOneWidget);
+    // Dashboard route redirects to /gateways while PlaceholderScreen is hidden
+    expect(
+      container.read(routerProvider).routeInformationProvider.value.uri.path,
+      R.gateways,
+    );
+    expect(find.byType(GatewayListScreen), findsOneWidget);
   });
 
   testWidgets('copy UUID button copies user id to clipboard', (tester) async {

@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_en.dart';
@@ -77,8 +77,7 @@ abstract class L {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -86,9 +85,7 @@ abstract class L {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -202,7 +199,7 @@ abstract class L {
   /// No description provided for @twinObservedAt.
   ///
   /// In en, this message translates to:
-  /// **'Observed (UTC)'**
+  /// **'Observed'**
   String get twinObservedAt;
 
   /// No description provided for @twinRelationships.
@@ -232,14 +229,74 @@ abstract class L {
   /// No description provided for @twinReportedAt.
   ///
   /// In en, this message translates to:
-  /// **'Last reported (UTC)'**
+  /// **'Last reported'**
   String get twinReportedAt;
 
   /// No description provided for @twinDesiredAt.
   ///
   /// In en, this message translates to:
-  /// **'Last desired (UTC)'**
+  /// **'Last desired'**
   String get twinDesiredAt;
+
+  /// No description provided for @twinReportedState.
+  ///
+  /// In en, this message translates to:
+  /// **'Reported state'**
+  String get twinReportedState;
+
+  /// No description provided for @twinDesiredState.
+  ///
+  /// In en, this message translates to:
+  /// **'Desired state'**
+  String get twinDesiredState;
+
+  /// No description provided for @twinStateValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Value'**
+  String get twinStateValue;
+
+  /// No description provided for @twinStateSampleInterval.
+  ///
+  /// In en, this message translates to:
+  /// **'Sampling interval'**
+  String get twinStateSampleInterval;
+
+  /// No description provided for @twinStateConfiguration.
+  ///
+  /// In en, this message translates to:
+  /// **'Configuration'**
+  String get twinStateConfiguration;
+
+  /// No description provided for @twinStateAppliedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Applied at'**
+  String get twinStateAppliedAt;
+
+  /// No description provided for @twinStateDesiredVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Desired version'**
+  String get twinStateDesiredVersion;
+
+  /// No description provided for @twinStateReportedVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Reported version'**
+  String get twinStateReportedVersion;
+
+  /// No description provided for @twinStateStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get twinStateStatus;
+
+  /// No description provided for @twinStateTimestamp.
+  ///
+  /// In en, this message translates to:
+  /// **'Timestamp'**
+  String get twinStateTimestamp;
 
   /// No description provided for @twinTypeFilter.
   ///
@@ -274,7 +331,7 @@ abstract class L {
   /// No description provided for @twinModifiedAt.
   ///
   /// In en, this message translates to:
-  /// **'Modified (UTC)'**
+  /// **'Modified'**
   String get twinModifiedAt;
 
   /// No description provided for @twinEmpty.

@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -28,6 +27,7 @@ import 'package:kite/shared/widgets/temporal_history_controls.dart';
 import 'package:kite/shared/widgets/temporal_history_panel.dart';
 import 'package:kite/shared/widgets/temporal_history_table.dart';
 import 'package:kite_ui/kite_ui.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'c8_temporal_panel_test.dart' show FakePanelTwinRepository;
 import 'c9_patch_metadata_test.dart' show FakeC9TwinRepo;
